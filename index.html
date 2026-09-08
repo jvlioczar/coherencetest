@@ -671,7 +671,7 @@ const UI_PT = {
   langSwitchText:'Switch to English',
   langPrompt:'Idioma / Language:',
   offeringLabel:'Oferecimento:',
-  idealizedBy:'Teste idealizado por <a href="https://jvlio.biblioverse.org" target="_blank" rel="noopener">Julio Cesar Prava</a>, com base em ideias de Julian Baggini e Jeremy Stangroom'
+  idealizedBy:'Teste idealizado por <a href="https://jvlio.biblioverse.org" target="_blank" rel="noopener">Julio Cesar Prava</a>, inspirado em ideias de <a href="https://x.com/JulianBaggini" target="_blank" rel="noopener">Julian Baggini</a> e <a href="https://x.com/jstangroom" target="_blank" rel="noopener">Jeremy Stangroom</a>'
 };
 
 const UI_EN = {
@@ -738,7 +738,7 @@ const UI_EN = {
   langSwitchText:'Mudar para Português',
   langPrompt:'Language / Idioma:',
   offeringLabel:'Presented by:',
-  idealizedBy:'Test conceptualized by <a href="https://jvlio.biblioverse.org" target="_blank" rel="noopener">Julio Cesar Prava</a>, based on ideas by Julian Baggini and Jeremy Stangroom'
+  idealizedBy:'Test conceptualized by <a href="https://jvlio.biblioverse.org" target="_blank" rel="noopener">Julio Cesar Prava</a>, inspired by ideas from <a href="https://x.com/JulianBaggini" target="_blank" rel="noopener">Julian Baggini</a> and <a href="https://x.com/jstangroom" target="_blank" rel="noopener">Jeremy Stangroom</a>'
 };
 
 function getUI(){ return currentLang === 'en' ? UI_EN : UI_PT; }
@@ -1659,14 +1659,6 @@ function renderResultsFor(container, ansObj, isShared){
     html += `<p class="lede" style="font-size:13px;">${esc(doubtIds.length >= 15 ? ui.doubtsNoteHigh : ui.doubtsNote)}</p>`;
   }
 
-  html += `
-    <div class="moral-test-box">
-      <p class="kicker" style="text-align:center;">${esc(ui.moralTestKicker)}</p>
-      <p>${esc(ui.moralTestLede)}</p>
-      <a class="cta" style="display:inline-flex;" href="https://ethicsteste.biblioverse.org" target="_blank" rel="noopener">${esc(ui.moralTestBtn)}</a>
-    </div>
-  `;
-
   html += `<p class="lede" style="margin-top:28px; font-size:13.5px;">${esc(ui.closingNote)}</p>`;
 
   if(isShared){
@@ -1695,6 +1687,14 @@ function renderResultsFor(container, ansObj, isShared){
   }
 
   html += `
+    <div class="moral-test-box">
+      <p class="kicker" style="text-align:center;">${esc(ui.moralTestKicker)}</p>
+      <p>${esc(ui.moralTestLede)}</p>
+      <a class="cta" style="display:inline-flex;" href="https://ethicsteste.biblioverse.org" target="_blank" rel="noopener">${esc(ui.moralTestBtn)}</a>
+    </div>
+  `;
+
+  html += `
     <div class="credits-footer">
       <p style="margin:0 0 6px; font-weight:500;">${esc(ui.offeringLabel)}</p>
       <p style="margin:0 0 16px;">
@@ -1708,6 +1708,7 @@ function renderResultsFor(container, ansObj, isShared){
 
   html += `</div>`;
   container.innerHTML = html;
+  if(typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
 }
 
 function renderShared(container){
