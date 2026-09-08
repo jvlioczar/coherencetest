@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa do Teste | Check-up Filosófico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ethical-blue: #2A52BE;
+    --ethical-yellow: #D97706;
+    --ethical-red: #DC2626;
+    --ethical-teal: #0D9488;
+
+    --bg: #f8f9fa;
+    --panel: #ffffff;
+    --panel-2: #f1f3f4;
+    --line: #dadce0;
+    --ink: #202124;
+    --ink-dim: #3c4043;
+    --muted: #5f6368;
+
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Google Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    --maxw: 760px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+  }
+
+  .ethical-bar {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--ethical-blue) 0%, var(--ethical-yellow) 33%, var(--ethical-red) 66%, var(--ethical-teal) 100%);
+  }
+
+  .lang-card-wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 12px 24px 0;
+  }
+  .lang-card {
+    margin: 16px 0 0;
+    padding: 16px;
+    background: var(--panel-2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  .lang-card p { margin: 0; color: var(--ink-dim); font-weight: 500; }
+  .lang-btn {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .lang-btn:hover { border-color: var(--ethical-blue); color: var(--ethical-blue); }
+
+  header.hero {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 28px 24px 8px;
+  }
+  header.hero p.kicker {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--ethical-blue);
+    margin: 0 0 12px;
+  }
+  header.hero h1 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    margin: 0 0 16px;
+    color: var(--ink);
+  }
+  header.hero p.lede {
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink-dim);
+    max-width: 58ch;
+    margin: 0 0 6px;
+  }
+
+  main {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 12px 24px 20px;
+  }
+
+  section.part {
+    margin-top: 40px;
+    border-left: 3px solid var(--part-color, var(--ethical-blue));
+    padding-left: 20px;
+  }
+  section.part .part-eyebrow {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--part-color, var(--ethical-blue));
+    margin: 0 0 8px;
+  }
+  section.part h2 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: -0.2px;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  section.part .part-question {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-style: italic;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  section.part .part-intro {
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-dim);
+    margin: 0 0 20px;
+  }
+
+  details.branch {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.branch > summary {
+    cursor: pointer;
+    padding: 16px 18px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15.5px;
+    line-height: 1.4;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.branch > summary::-webkit-details-marker { display: none; }
+  details.branch > summary::after {
+    content: '+';
+    font-size: 18px;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  details.branch[open] > summary::after { transform: rotate(45deg); }
+  details.branch .branch-body {
+    padding: 20px 18px 22px;
+    border-top: 1px solid var(--line);
+  }
+  details.branch .branch-body > *:first-child { margin-top: 0 !important; }
+  details.branch .branch-body > *:last-child { margin-bottom: 0 !important; }
+  details.branch .branch-note {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+
+  ul.result-list {
+    list-style: none;
+    margin: 0 0 6px;
+    padding: 0;
+  }
+  ul.result-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  ul.result-list li:last-child { border-bottom: none; }
+  ul.result-list li .r-title {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  ul.result-list li .r-desc {
+    display: block;
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 3px;
+  }
+
+  .combo-note {
+    background: var(--panel-2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-dim);
+    margin: 16px 0;
+  }
+  .combo-note strong { color: var(--ink); }
+
+  .bias-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 18px;
+  }
+  .bias-tags span {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    background: var(--panel-2);
+    color: var(--ink-dim);
+  }
+
+  h3.subgroup {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--ink-dim);
+    margin: 24px 0 12px;
+  }
+  h3.subgroup:first-child { margin-top: 0; }
+
+  footer.page-footer {
+    max-width: var(--maxw);
+    margin: 20px auto 0;
+    padding: 24px;
+    text-align: center;
+  }
+  footer.page-footer .footer-btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  footer.page-footer .footer-btn-row button.cta,
+  footer.page-footer .footer-btn-row a.cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ethical-blue);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 24px;
+    font-weight: 600;
+    font-size: 15px;
+    font-family: var(--sans);
+    border: none;
+    cursor: pointer;
+  }
+  footer.page-footer .footer-btn-row .secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel);
+    color: var(--ink);
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 24px;
+    font-weight: 600;
+    font-size: 15px;
+    font-family: var(--sans);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  footer.page-footer .footer-btn-row .secondary-btn:hover { border-color: var(--ethical-blue); color: var(--ethical-blue); }
+
+  @media (max-width: 600px) {
+    header.hero h1 { font-size: 27px; }
+    section.part { padding-left: 14px; }
+  }
+
+  /* --- pair map additions --- */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: var(--maxw);
+    margin: 0 auto 8px;
+    padding: 0 24px;
+  }
+  .toc a {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-dim);
+    text-decoration: none;
+    background: var(--panel-2);
+    border-radius: 14px;
+    padding: 6px 12px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .toc a:hover { background: var(--panel); color: var(--ethical-blue); box-shadow: 0 0 0 1px var(--line) inset; }
+
+  .pair-grid { display: flex; flex-direction: column; gap: 12px; }
+  .pair-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left-width: 4px;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .pair-card.contradiction { border-left-color: var(--ethical-red); }
+  .pair-card.tension { border-left-color: var(--ethical-yellow); }
+  .severity-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .severity-tag.contradiction { background: rgba(220,38,38,0.1); color: var(--ethical-red); }
+  .severity-tag.tension { background: rgba(217,119,6,0.12); color: var(--ethical-yellow); }
+  .pair-stmt {
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+    margin: 0 0 8px;
+    padding-left: 24px;
+    position: relative;
+  }
+  .pair-letter {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .pair-why {
+    font-family: var(--sans);
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin: 12px 0 0;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .pair-field {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 8px 0 0;
+  }
+
+  @media (max-width: 600px) {
+    .toc { padding: 0 16px; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="ethical-bar"></div>
+
+<div class="lang-card-wrap">
+  <div class="lang-card">
+    <p id="lang-prompt">Idioma / Language:</p>
+    <button class="lang-btn" id="lang-toggle-btn" onclick="toggleMapLang()">Switch to English</button>
+  </div>
+</div>
+
+<div id="content-pt">
+<header class="hero">
+<p class="kicker">MAPA DO TESTE</p>
+<h1>Os 50 cruzamentos do Check-up Filosófico, lado a lado</h1>
+<p class="lede">Cada par abaixo é uma das 100 afirmações do teste, cruzada com sua parceira. O título em forma de pergunta resume, em uma linha, por que marcar as duas de um certo jeito revela uma contradição ou uma tensão — sem precisar refazer o teste inteiro para lembrar.</p>
+</header>
+<nav class="toc"><a href="#part-1-pt">Corpo, vida e ciência</a><a href="#part-2-pt">Animais e meio ambiente</a><a href="#part-3-pt">Filosofia e vieses de raciocínio</a><a href="#part-4-pt">Vícios e riscos pessoais</a><a href="#part-5-pt">Sociedade, política e justiça</a><a href="#part-6-pt">Dinheiro, trabalho e economia</a><a href="#part-7-pt">Relações e comportamento pessoal</a><a href="#part-8-pt">Cultura e identidade</a></nav>
+<main>
+<section class="part" id="part-1-pt" style="--part-color: var(--ethical-blue);">
+<p class="part-eyebrow">PARTE 1</p>
+<h2>Corpo, vida e ciência</h2>
+<p class="part-intro">Perguntas sobre o próprio corpo, a origem da vida, a mente e o que a ciência autoriza fazer com elas.</p>
+<div class="pair-grid">
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Cada pessoa tem direito exclusivo sobre o próprio corpo.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>A eutanásia voluntária deveria continuar sendo crime.</p>
+<p class="pair-why">Dono do próprio corpo, mas sem direito de escolher morrer?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre autonomia corporal e bioética do fim de vida.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Um dano cerebral grave pode apagar a identidade de uma pessoa.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Depois da morte do corpo, a pessoa continua existindo de alguma forma não física.</p>
+<p class="pair-why">O cérebro apaga a mente, mas a mente sobrevive ao corpo?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre filosofia da mente e identidade pessoal.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>O governo não deveria permitir a venda de tratamentos de saúde que não foram testados quanto à eficácia e à segurança.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Medicinas alternativas e complementares são clinicamente tão eficazes quanto a medicina convencional para tratar doenças.</p>
+<p class="pair-why">Exige testes rigorosos, mas aceita eficácia sem eles?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ceticismo científico e saúde baseada em evidências.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>A existência de consciência e vida interior real em outras pessoas é, no fundo, algo que apenas presumimos, sem prova definitiva.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sinto remorso genuíno quando magoo alguém, porque sei que a dor dessa pessoa é real.</p>
+<p class="pair-why">Cético sobre a mente alheia, na teoria</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre o problema das outras mentes.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>O critério que decide se matar um ser é errado deveria ser a capacidade de sentir dor e ter consciência.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou contra o aborto em qualquer estágio da gestação, incluindo antes de existir qualquer estrutura cerebral capaz de sensação.</p>
+<p class="pair-why">Qual critério decide quem merece proteção?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ética do aborto.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Aceito a teoria da evolução como a melhor explicação científica para a vida na Terra.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acredito que a origem da espécie humana é separada e distinta da dos outros animais, sem ancestral comum entre elas.</p>
+<p class="pair-why">Aceita a evolução, exceto a parte sobre nós?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre biologia evolutiva.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Se for seguro, eliminar geneticamente doenças hereditárias graves deveria ser permitido.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou contra ampliar capacidades humanas além do &quot;natural&quot; (próteses, implantes ou alterações genéticas), mesmo quando isso é feito de forma segura.</p>
+<p class="pair-why">Aprova eliminar doenças por genética, mas rejeita qualquer alteração além do natural?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre transumanismo e bioética.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Trazer uma nova pessoa ao mundo significa condená-la a sofrer em algum grau, sem que ela tenha pedido ou consentido com isso.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>As pessoas podem querer ter filhos sem sentir que isso levanta alguma questão moral relevante sobre impor uma vida, com todo o sofrimento que ela inevitavelmente incluirá, a alguém que não pôde consentir.</p>
+<p class="pair-why">Nasceu sem pedir, vai sofrer sem ter escolhido — e daí?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre antinatalismo.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-2-pt" style="--part-color: var(--ethical-teal);">
+<p class="part-eyebrow">PARTE 2</p>
+<h2>Animais e meio ambiente</h2>
+<p class="part-intro">Sofrimento animal, conservação e até onde o círculo moral se estende para além dos humanos.</p>
+<div class="pair-grid">
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>O meio ambiente não deveria ser prejudicado sem necessidade real, porque isso compromete recursos e condições de vida das próximas gerações e de outras espécies.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Para trajetos curtos que eu poderia razoavelmente fazer a pé, de bicicleta ou de transporte público, prefiro usar um carro.</p>
+<p class="pair-why">Valoriza o meio ambiente, mas escolhe o carro por conveniência?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ética ambiental.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Sou contra causar sofrimento aos animais de forma desnecessária ou só por prazer.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Como carne com regularidade, mesmo tendo fácil acesso a alternativas de produtos sem origem animal viáveis no meu dia a dia, como por exemplo proteína de soja.</p>
+<p class="pair-why">Contra o sofrimento evitável, mas a favor dele à mesa?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre sencientismo.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Em casos de risco real de extinção de uma espécie de planta nativa, é justificável sacrificar a vida de animais que estejam causando esse risco.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou contra causar sofrimento ou morte a um animal de forma desnecessária, mesmo em nome de um bem maior abstrato como &quot;a conservação de um ecossistema&quot;, &quot;o equilíbrio da natureza&quot; ou &quot;a biodiversidade&quot;.</p>
+<p class="pair-why">O todo importa mais que a parte, exceto quando a parte sente dor?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre holismo ambiental e ética biocêntrica.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Sou a favor de um mundo sem sofrimento, em qualquer situação, para todos os seres capazes de sofrer.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>O sofrimento entre animais selvagens (predação, fome, doença, parasitismo) é &quot;só a natureza seguindo seu curso&quot; e não me preocupa moralmente.</p>
+<p class="pair-why">Um mundo sem sofrimento, exceto na natureza selvagem?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre sencientismo, sofrimento de animais selvagens, biologia do bem-estar e falácia naturalista.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-3-pt" style="--part-color: var(--ethical-red);">
+<p class="part-eyebrow">PARTE 3</p>
+<h2>Filosofia e vieses de raciocínio</h2>
+<p class="part-intro">Metaética, livre-arbítrio, religião e os próprios vieses que moldam como a gente decide o que é certo.</p>
+<div class="pair-grid">
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>A moral é sempre relativa à cultura: julgamentos morais são apenas a expressão dos valores de uma cultura específica.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Atos de genocídio seriam moralmente errados mesmo que a cultura que os cometeu os considerasse plenamente aceitáveis.</p>
+<p class="pair-why">Moral é só cultura, mas genocídio é &quot;mal&quot;?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre relativismo moral.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Existe um Deus onipotente, bondoso e amoroso.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Deixar uma criança inocente sofrer sem necessidade, podendo evitar isso facilmente, é moralmente condenável.</p>
+<p class="pair-why">Deus é bom e todo-poderoso, mas permite sofrimento evitável?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre o problema do mal e teodiceia.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Depois de fazer uma escolha, sempre era possível ter escolhido diferente.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>O futuro já está determinado; a vida de cada um segue um destino.</p>
+<p class="pair-why">Poderia ter escolhido diferente, mas seu futuro já está traçado?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre determinismo e compatibilismo.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Um relacionamento amoroso entre adultos que consentem livremente, sem relação de poder e sem prejudicar ninguém, não deveria ser condenado moralmente só por parecer inadequado ou repugnante.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou contra relação amorosa e/ou sexual entre irmãos e primos de primeiro grau, mesmo numa hipótese sem risco de gravidez.</p>
+<p class="pair-why">Repugnância não é motivo suficiente, exceto aqui?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre psicologia moral do nojo e raciocínio motivado.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Julgamentos sobre obras de arte são puramente uma questão de gosto pessoal.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>As esculturas e pinturas de Michelangelo estão entre as maiores obras de arte já criadas na história.</p>
+<p class="pair-why">Arte é só gosto, mas Michelangelo é inquestionável?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre subjetivismo estético.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Eu puxaria uma alavanca para desviar um trem descontrolado, sabendo que isso mataria uma pessoa e salvaria a vida de cinco.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Eu empurraria uma pessoa de uma ponte na frente do trem para salvar a vida de outras cinco.</p>
+<p class="pair-why">Mesmo resultado, respostas diferentes: por quê?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre o dilema do bonde, consequencialismo e viés de omissão.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>O que importa numa decisão moral é sempre o resultado final: uma ação é certa se produz o melhor saldo possível de bem-estar, mesmo que seja preciso quebrar uma regra para isso.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Existem regras morais que nunca deveriam ser quebradas, não importa o resultado (por exemplo: nunca mentir, nem mesmo para poupar os sentimentos de alguém; nunca quebrar uma promessa, mesmo que cumpri-la cause mais mal do que bem).</p>
+<p class="pair-why">Resultado sempre, regra nunca: as duas coisas ao mesmo tempo?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre consequencialismo e deontologia.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Quando um estranho perde a paciência e grita com alguém, isso revela um defeito de caráter dessa pessoa.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Quando eu perco a paciência e grito com alguém, isso acontece por causa das circunstâncias do momento, não por um defeito no meu caráter.</p>
+<p class="pair-why">Um padrão para os outros, outro padrão para você mesmo</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre erro de atribuição fundamental e psicologia social.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Um ato só é genuinamente bom quando é feito porque a pessoa se importa com o bem-estar de quem é afetado, não por medo de punição ou esperança de recompensa.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acredito que, sem a crença num Deus que recompensa o bem e pune o mal, a maioria das pessoas não teria motivo real para agir eticamente.</p>
+<p class="pair-why">Bondade genuína, sustentada pelo medo do castigo?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre o dilema de Eutífron.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-4-pt" style="--part-color: var(--ethical-yellow);">
+<p class="part-eyebrow">PARTE 4</p>
+<h2>Vícios e riscos pessoais</h2>
+<p class="part-intro">Drogas e apostas: onde a liberdade individual esbarra no próprio critério de dano que a sustenta.</p>
+<div class="pair-grid">
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Desde que não prejudiquem outras pessoas, os indivíduos deveriam ser livres para viver como bem entenderem.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>A posse de drogas para uso pessoal deveria deixar de ser crime, desde que o consumo não prejudique diretamente outras pessoas.</p>
+<p class="pair-why">Liberdade para viver como quiser, mas não com drogas?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre o princípio do dano e libertarianismo.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Bebo (ou não me incomodo que outras pessoas bebam) álcool socialmente, mesmo sabendo que é uma droga bastante prejudicial, que causa dependência e faz muitas vítimas por ano.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou contra o uso recreativo de maconha.</p>
+<p class="pair-why">Uma droga tudo bem, a outra não?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre política de drogas, escolha individual e redução de danos.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Sei que o sistema das casas de apostas é desenhado matematicamente para que a casa sempre ganhe, e a esmagadora maioria de quem aposta perde dinheiro no total — então isso é completamente errado.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Não sou contra cassinos, jogos de azar e apostas esportivas, e acho que deve poder apostar quem quiser.</p>
+<p class="pair-why">Acha o sistema errado, mas defende que todo mundo participe?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ética do jogo e economia comportamental.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-5-pt" style="--part-color: var(--ethical-blue);">
+<p class="part-eyebrow">PARTE 5</p>
+<h2>Sociedade, política e justiça</h2>
+<p class="part-intro">Guerra, imigração, cotas, armas, golpes: princípios gerais postos à prova por casos concretos e polarizados.</p>
+<div class="pair-grid">
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Tirar a vida de outra pessoa é sempre errado, sem exceção.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>A Segunda Guerra Mundial foi uma guerra justa — ou seja, era moralmente correto matar soldados inimigos em combate para vencê-la.</p>
+<p class="pair-why">Matar é sempre errado, exceto na guerra que você aprova?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre teoria da guerra justa.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Saneamento básico e medicina são, de modo geral, coisas boas para uma sociedade.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>A homossexualidade é errada por ser contrária à natureza.</p>
+<p class="pair-why">Antinatural é ruim, exceto quando é saneamento básico?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre falácia naturalista.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Em certas situações, faz sentido favorecer alguém como forma de compensação por danos sofridos no passado.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>As pessoas deveriam sempre ser julgadas exclusivamente pelo próprio mérito, sem qualquer exceção.</p>
+<p class="pair-why">Compensação por danos passados, mas mérito sem exceções?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ação afirmativa e justiça distributiva.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Toda pessoa deveria poder expressar sua opinião ou posição política com total segurança física, inclusive quem eu discordo profundamente.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acho que, em certos casos, é aceitável ou compreensível que opositores políticos sejam agredidos ou ameaçados fisicamente, quando as ideias deles são perigosas o suficiente.</p>
+<p class="pair-why">Ninguém deveria sofrer violência política, exceto quem eu discordo?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre filosofia política da violência e paradoxo da intolerância.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Historicamente, certos grupos raciais tiveram, e ainda têm, menos acesso a educação e oportunidades por causa de discriminação estrutural.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou contra qualquer política de cotas raciais em universidades ou empregos, porque a única coisa que deveria contar é o mérito individual.</p>
+<p class="pair-why">Reconhece a desigualdade histórica, mas rejeita qualquer correção?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre racismo, dívida histórica e ação afirmativa.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>O lugar de nascimento de uma pessoa é um acidente do destino, e não deveria, sozinho, determinar quais oportunidades de vida ela merece ter.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou contra a entrada de imigrantes no meu país, mesmo os que vêm fugindo de guerra ou pobreza extrema.</p>
+<p class="pair-why">Nascimento não deveria determinar oportunidades, exceto no seu país?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre xenofobia, ética da imigração, cosmopolitismo e globalização.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Uma vida humana do outro lado do mundo vale, moralmente, o mesmo que uma vida humana perto de mim.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Devemos nos importar e nos mobilizar muito mais com tragédias no meu próprio país do que com tragédias fora dele, mesmo que pessoas em outros países estejam em situações piores.</p>
+<p class="pair-why">Vidas valem o mesmo, mas devemos priorizar a nossa?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre cosmopolitismo moral e parcialidade e imparcialidade em ética.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Mudanças de governo, mesmo as que eu discordo profundamente, deveriam acontecer sempre dentro das regras constitucionais e eleitorais, nunca por meio de rupturas institucionais.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Se as instituições e o resultado eleitoral não estiverem, na minha visão, protegendo adequadamente o país, uma intervenção das forças armadas para &quot;corrigir o rumo&quot; seria justificável.</p>
+<p class="pair-why">As regras valem sempre, exceto quando o resultado não agrada?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre teoria democrática.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Homens e mulheres deveriam ter os mesmos direitos legais e as mesmas oportunidades na sociedade.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acho normal que certas decisões importantes numa família ou relacionamento sejam sempre do homem, porque é assim que deveria ser.</p>
+<p class="pair-why">Igualdade de direitos, exceto em casa?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre filosofia feminista.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Cada pessoa é quem tem mais autoridade para dizer quem ela é e como quer ser chamada e tratada.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Me recuso a chamar uma pessoa trans pelo nome e pronome que ela pede, porque acho que só o registro de nascimento deveria decidir isso.</p>
+<p class="pair-why">Cada um decide quem é, exceto essa pessoa?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre filosofia da identidade de gênero.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Toda pessoa acusada deveria sempre ter direito à defesa e à possibilidade de que a acusação esteja errada, antes de qualquer condenação legal ou social.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acho legal quando as pessoas cancelam ou linicham alguém que falou coisas absurdas nas redes sociais, ou quando bandidos são pegos e agredidos pela população — eles merecem.</p>
+<p class="pair-why">Devido processo, exceto quando &quot;eles merecem&quot;?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre justiça retributiva.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Se alguém está sendo prejudicado, não importa o lugar do mundo onde vive, devemos ajudar.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Numa tribo indígena remota, sem contato com o mundo exterior, algumas pessoas estão sofrendo de uma doença grave; já temos a cura, e deveríamos levá-la até eles para ajudá-los.</p>
+<p class="pair-why">Ajudar sempre, exceto quem escolheu viver isolado?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ética da intervenção humanitária e antropologia.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Reconheço que, quanto mais fácil o acesso a uma arma de fogo, maior o risco de que ela seja usada num momento de raiva ou crise, com consequências irreversíveis.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou totalmente a favor da posse de armas de fogo por qualquer civil.</p>
+<p class="pair-why">Reconhece o risco, mas é totalmente a favor mesmo assim?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre política de controle de armas.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-6-pt" style="--part-color: var(--ethical-yellow);">
+<p class="part-eyebrow">PARTE 6</p>
+<h2>Dinheiro, trabalho e economia</h2>
+<p class="part-intro">Impostos, riqueza, protecionismo e mérito — os trade-offs econômicos que quase todo mundo carrega sem perceber.</p>
+<div class="pair-grid">
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Uma pessoa não deveria acumular uma fortuna tão grande que ela sozinha poderia resolver problemas sociais graves de milhões de pessoas, e ainda assim escolher não fazer isso.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou contra qualquer imposto extra sobre grandes fortunas ou heranças bilionárias, porque cada um tem direito total sobre o que acumulou, não importa o tamanho.</p>
+<p class="pair-why">Acha errado acumular tanto, mas rejeita qualquer coisa que mude isso?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre altruísmo eficaz.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Gosto de comprar produtos mais baratos, mesmo vindos de outro país, pois beneficia meu orçamento e me permite gastar minha renda de forma mais eficiente.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou totalmente a favor de barreiras protecionistas para proteger empregos da indústria nacional, mesmo que isso deixe os produtos mais caros para mim como consumidor.</p>
+<p class="pair-why">Quer preço baixo e protecionismo ao mesmo tempo?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre economia política do comércio.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Cada pessoa deveria manter a totalidade de dinheiro que ganha, sem que o Estado tome nenhuma parte disso.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>O Estado deveria oferecer saúde, educação e seguridade social universais de altíssima qualidade para todos.</p>
+<p class="pair-why">Ninguém deveria pagar, mas o Estado deveria oferecer tudo?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre filosofia política e justiça distributiva.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Cargos públicos deveriam ir para quem é mais qualificado, através de um processo transparente.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acho normal indicar um parente ou amigo próximo para um cargo público, mesmo sem ele ser o candidato mais qualificado, afinal todos podemos aprimorar nossas habilidades depois.</p>
+<p class="pair-why">Mérito transparente, exceto pro seu primo?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ética do serviço público.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-7-pt" style="--part-color: var(--ethical-red);">
+<p class="part-eyebrow">PARTE 7</p>
+<h2>Relações e comportamento pessoal</h2>
+<p class="part-intro">Sexo, monogamia, traição, honra: os princípios que declaramos versus o que de fato praticamos ou toleramos.</p>
+<div class="pair-grid">
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>A vida sexual de um adulto, desde que envolva outros adultos que consentem, não deveria ser julgada nem regulada por mais ninguém.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Julgo moralmente pessoas que têm uma vida sexual muito diferente da minha, mesmo sabendo que é uma escolha consentida entre adultos.</p>
+<p class="pair-why">Ninguém deveria julgar, exceto eu?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre liberalismo ético.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Toda ofensa à reputação ou &quot;honra&quot; de alguém, por mais grave que pareça, deveria ser sempre resolvida sem violência física.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acho justificável que uma pessoa agrida fisicamente alguém que &quot;desonrou&quot; ele ou alguém da sua família.</p>
+<p class="pair-why">Nenhuma ofensa justifica violência, exceto essa?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre cultura da honra.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Cada casal, ou grupo de parceiros, deveria poder definir livremente as próprias regras de relacionamento, desde que todos os envolvidos consintam.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Julgo moralmente pessoas que estão em relacionamentos não monogâmicos consensuais, mesmo sabendo que todos os envolvidos consentem livremente.</p>
+<p class="pair-why">Liberdade pra definir as regras, exceto essas regras?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ética do poliamor.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>O que mais importa para o bem-estar de uma criança é receber amor, cuidado e estabilidade, não a composição específica da família.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Sou contra que casais do mesmo sexo possam adotar crianças, mesmo que sejam plenamente capazes de oferecer um lar amoroso e estável.</p>
+<p class="pair-why">O que importa é amor e estabilidade, exceto vindos desse casal?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ética da família.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Trair a confiança de um parceiro romântico é um dos piores tipos de dano que se pode causar numa relação.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Já traí (ou acho que trairia) meu parceiro escondido, avaliando que &quot;o que ele/ela não sabe não vai machucar&quot;.</p>
+<p class="pair-why">Um dos piores danos possíveis, mas você faria mesmo assim?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ética das relações e acracia (fraqueza de vontade).</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>A aparência de alguém é fundamental para sabermos se ela merece respeito.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>O valor moral de uma pessoa depende de quem ela é por dentro — caráter, ações, intenções — não da aparência (roupa, cabelo, barba, tatuagens).</p>
+<p class="pair-why">A aparência é fundamental, mas também não define nada?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre psicologia moral do julgamento.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-8-pt" style="--part-color: var(--ethical-teal);">
+<p class="part-eyebrow">PARTE 8</p>
+<h2>Cultura e identidade</h2>
+<p class="part-intro">Linguagem, esporte e arte — de onde vem, de fato, o valor que a gente atribui a cada um deles.</p>
+<div class="pair-grid">
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradição</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Nenhuma língua ou dialeto é mais especial que outro.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acho que certos dialetos ou sotaques (como o de regiões rurais ou periferias) são uma forma &quot;errada&quot; de falar.</p>
+<p class="pair-why">Nenhum dialeto é mais especial, exceto o do interior?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre sociolinguística e preconceito linguístico.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Valorizo os atletas amadores e o esporte amador e os assisto(ria), afinal, força e técnica nem sempre são o mais importante.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Prefiro acompanhar apenas esportes masculinos, porque considero que têm um nível técnico superior ao dos esportes femininos.</p>
+<p class="pair-why">Técnica nem sempre importa, exceto pro futebol feminino?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre sociologia do esporte e sexismo.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>O que importa numa obra de arte é o resultado final: a emoção, a beleza ou a reflexão que ela provoca em quem a experimenta.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Recuso-me a considerar &quot;arte de verdade&quot; qualquer imagem, música ou texto gerado por inteligência artificial, mesmo que, sem saber a origem, essa mesma obra me emocionasse genuinamente.</p>
+<p class="pair-why">O que importa é o resultado, exceto quando vem de uma IA?</p>
+<p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre filosofia da arte e valor estético.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="page-footer">
+  <div class="footer-btn-row">
+    <button class="cta" onclick="window.close()">← Voltar ao resultado</button>
+    <a class="secondary-btn" href="index.html">↻ Refazer o Check-up</a>
+  </div>
+</footer>
+</div>
+
+<div id="content-en" style="display:none">
+<header class="hero">
+<p class="kicker">TEST MAP</p>
+<h1>All 50 cross-checks in the Philosophical Check-up, side by side</h1>
+<p class="lede">Each pair below is one of the test's 100 statements, cross-checked against its partner. The question-style title sums up, in one line, why answering both a certain way reveals a contradiction or a tension — no need to retake the whole test to remember.</p>
+</header>
+<nav class="toc"><a href="#part-1-en">Body, life, and science</a><a href="#part-2-en">Animals and the environment</a><a href="#part-3-en">Philosophy and reasoning biases</a><a href="#part-4-en">Vices and personal risk</a><a href="#part-5-en">Society, politics, and justice</a><a href="#part-6-en">Money, work, and economics</a><a href="#part-7-en">Relationships and personal conduct</a><a href="#part-8-en">Culture and identity</a></nav>
+<main>
+<section class="part" id="part-1-en" style="--part-color: var(--ethical-blue);">
+<p class="part-eyebrow">PART 1</p>
+<h2>Body, life, and science</h2>
+<p class="part-intro">Questions about the body itself, the origin of life, the mind, and what science permits doing with them.</p>
+<div class="pair-grid">
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Each person has exclusive rights over their own body.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Voluntary euthanasia should remain a crime.</p>
+<p class="pair-why">Owner of your own body, but no right to choose to die?</p>
+<p class="pair-field">If you want to know more about this, look into bodily autonomy and end-of-life bioethics.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Severe brain damage can wipe out a person&#x27;s identity.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>After the body dies, the person continues existing in some non-physical form.</p>
+<p class="pair-why">The brain can erase the mind, yet the mind survives the body?</p>
+<p class="pair-field">If you want to know more about this, look into philosophy of mind and personal identity.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>The government should not allow the sale of health treatments that haven&#x27;t been tested for efficacy and safety.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Alternative and complementary medicines are clinically just as effective as conventional medicine at treating illness.</p>
+<p class="pair-why">Demands rigorous testing, yet accepts efficacy without it?</p>
+<p class="pair-field">If you want to know more about this, look into scientific skepticism and evidence-based practice.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>The existence of consciousness and a real inner life in other people is, in the end, something we merely presume, without definitive proof.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I feel genuine remorse when I hurt someone, because I know that person&#x27;s pain is real.</p>
+<p class="pair-why">Skeptical of other minds, in theory</p>
+<p class="pair-field">If you want to know more about this, look into the problem of other minds.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>The criterion that decides whether killing a being is wrong should be its capacity to feel pain and have consciousness.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I am against abortion at any stage of pregnancy, including before any brain structure capable of sensation exists.</p>
+<p class="pair-why">Which criterion decides who deserves protection?</p>
+<p class="pair-field">If you want to know more about this, look into the ethics of abortion.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>I accept the theory of evolution as the best scientific explanation for life on Earth.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I believe the origin of the human species is separate and distinct from that of other animals, with no common ancestor between them.</p>
+<p class="pair-why">Accepts evolution, except the part about us?</p>
+<p class="pair-field">If you want to know more about this, look into evolutionary biology.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>If it were safe, eliminating serious hereditary diseases through genetic editing should be allowed.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I&#x27;m against expanding human capabilities beyond what&#x27;s &quot;natural&quot; (prostheses, implants, or genetic alterations), even when done safely.</p>
+<p class="pair-why">Approves eliminating disease through genetics, but rejects any change beyond the natural?</p>
+<p class="pair-field">If you want to know more about this, look into transhumanism and bioethics.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Bringing a new person into the world means condemning them to suffer to some degree, without them having asked for or consented to it.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>People should be able to have children without feeling like this raises any relevant moral question about imposing a life — with all the suffering it will inevitably include — on someone who couldn&#x27;t consent.</p>
+<p class="pair-why">Born without asking, will suffer without choosing — so what?</p>
+<p class="pair-field">If you want to know more about this, look into antinatalism.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-2-en" style="--part-color: var(--ethical-teal);">
+<p class="part-eyebrow">PART 2</p>
+<h2>Animals and the environment</h2>
+<p class="part-intro">Animal suffering, conservation, and how far the moral circle extends beyond humans.</p>
+<div class="pair-grid">
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>The environment should not be harmed without real necessity, because doing so compromises resources and living conditions for future generations and other species.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>For short trips I could reasonably make on foot, by bike, or by public transport, I prefer to use a car.</p>
+<p class="pair-why">You value the environment, yet choose the car for convenience?</p>
+<p class="pair-field">If you want to know more about this, look into environmental ethics.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>I&#x27;m against causing suffering to animals unnecessarily or just for pleasure.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I eat meat regularly, even though I have easy access to viable animal-free alternatives in my daily life, such as soy-based protein.</p>
+<p class="pair-why">Against avoidable suffering, yet in favor of it at the table?</p>
+<p class="pair-field">If you want to know more about this, look into sentientism.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>In cases of a real extinction risk to a native plant species, it is justified to sacrifice the lives of animals that are causing that risk.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I&#x27;m against causing suffering or death to an animal unnecessarily, even in the name of an abstract greater good like &quot;conserving an ecosystem&quot;, &quot;the balance of nature&quot;, or &quot;biodiversity&quot;.</p>
+<p class="pair-why">The whole matters more than the part, except when the part feels pain?</p>
+<p class="pair-field">If you want to know more about this, look into environmental holism and biocentric ethics.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>I&#x27;m in favor of a world without suffering, in any situation, for everyone capable of suffering.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Suffering among wild animals (predation, hunger, disease, parasitism) is &quot;just nature running its course&quot; and doesn&#x27;t concern me morally.</p>
+<p class="pair-why">A world without suffering, except in the wild?</p>
+<p class="pair-field">If you want to know more about this, look into sentientism, wild animal suffering, welfare biology, and the naturalistic fallacy.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-3-en" style="--part-color: var(--ethical-red);">
+<p class="part-eyebrow">PART 3</p>
+<h2>Philosophy and reasoning biases</h2>
+<p class="part-intro">Metaethics, free will, religion, and the very biases that shape how we decide what is right.</p>
+<div class="pair-grid">
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Morality is always culturally relative: moral judgments are merely the expression of a particular culture&#x27;s values.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acts of genocide would be morally wrong even if the culture that committed them considered them fully acceptable.</p>
+<p class="pair-why">Morality is just culture, yet genocide is &quot;evil&quot;?</p>
+<p class="pair-field">If you want to know more about this, look into moral relativism.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>There exists an all-powerful, good, and loving God.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Letting an innocent child suffer needlessly, when it could easily be prevented, is morally reprehensible.</p>
+<p class="pair-why">God is good and all-powerful, yet allows preventable suffering?</p>
+<p class="pair-field">If you want to know more about this, look into the problem of evil and theodicy.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>After making a choice, it was always possible to have chosen differently.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>The future is already determined; each person&#x27;s life follows a destiny.</p>
+<p class="pair-why">You could have chosen otherwise, yet your future is already set?</p>
+<p class="pair-field">If you want to know more about this, look into determinism and compatibilism.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>A romantic relationship between adults who freely consent, with no power imbalance and no harm to anyone, shouldn&#x27;t be morally condemned just for seeming inappropriate or repugnant.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I am against romantic and/or sexual relationships between siblings or first cousins, even in a hypothetical scenario with no risk of pregnancy.</p>
+<p class="pair-why">Disgust isn&#x27;t reason enough, except here?</p>
+<p class="pair-field">If you want to know more about this, look into the moral psychology of disgust and motivated reasoning.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Judgments about works of art are purely a matter of personal taste.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Michelangelo&#x27;s sculptures and paintings are among the greatest works of art ever created in history.</p>
+<p class="pair-why">Art is just taste, yet Michelangelo is beyond question?</p>
+<p class="pair-field">If you want to know more about this, look into aesthetic subjectivism.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>I would pull a lever to divert a runaway train, knowing it would kill one person and save the lives of five.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I would push a person off a bridge in front of the train to save the lives of the other five.</p>
+<p class="pair-why">Same outcome, different answers: why?</p>
+<p class="pair-field">If you want to know more about this, look into the trolley problem, consequentialism, and omission bias.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>What matters in a moral decision is always the final outcome: an action is right if it produces the best possible balance of well-being, even if it requires breaking a rule to do so.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>There are moral rules that should never be broken, no matter the outcome (for example: never lie, not even to spare someone&#x27;s feelings; never break a promise, even if keeping it causes more harm than good).</p>
+<p class="pair-why">Always the outcome, never the rule: both at once?</p>
+<p class="pair-field">If you want to know more about this, look into consequentialism and deontology.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>When a stranger loses their temper and yells at someone, it reveals a character flaw in that person.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>When I lose my temper and yell at someone, it&#x27;s because of the circumstances of the moment, not a flaw in my character.</p>
+<p class="pair-why">One standard for others, another standard for yourself</p>
+<p class="pair-field">If you want to know more about this, look into the fundamental attribution error and social psychology.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>An act is only genuinely good when it&#x27;s done because the person cares about the well-being of whoever is affected, not out of fear of punishment or hope of reward.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I believe that, without belief in a God who rewards good and punishes evil, most people wouldn&#x27;t have a real reason to act ethically.</p>
+<p class="pair-why">Genuine goodness, propped up by fear of punishment?</p>
+<p class="pair-field">If you want to know more about this, look into the Euthyphro dilemma.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-4-en" style="--part-color: var(--ethical-yellow);">
+<p class="part-eyebrow">PART 4</p>
+<h2>Vices and personal risk</h2>
+<p class="part-intro">Drugs and gambling: where individual freedom runs into the very harm-based criterion that justifies it.</p>
+<div class="pair-grid">
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>As long as they don&#x27;t harm others, individuals should be free to live as they see fit.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Possessing drugs for personal use should no longer be a crime, as long as the use doesn&#x27;t directly harm other people.</p>
+<p class="pair-why">Freedom to live as you choose, but not with drugs?</p>
+<p class="pair-field">If you want to know more about this, look into the harm principle and libertarianism.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>I drink (or don&#x27;t mind that other people drink) alcohol socially, even knowing it&#x27;s a quite harmful drug that causes dependency and many deaths every year.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I am against the recreational use of marijuana.</p>
+<p class="pair-why">One drug is fine, the other isn&#x27;t?</p>
+<p class="pair-field">If you want to know more about this, look into drug policy, individual choice, and harm reduction.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>I know the gambling industry is mathematically designed so the house always wins, and the overwhelming majority of people who bet lose money overall — so that&#x27;s completely wrong.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I&#x27;m not against casinos, games of chance, and sports betting, and I think anyone who wants to should be able to bet.</p>
+<p class="pair-why">Thinks the system is wrong, yet defends everyone&#x27;s right to join it?</p>
+<p class="pair-field">If you want to know more about this, look into gambling ethics and behavioral economics.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-5-en" style="--part-color: var(--ethical-blue);">
+<p class="part-eyebrow">PART 5</p>
+<h2>Society, politics, and justice</h2>
+<p class="part-intro">War, immigration, quotas, guns, coups: general principles tested against concrete, polarizing cases.</p>
+<div class="pair-grid">
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Taking another person&#x27;s life is always wrong, without exception.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>World War II was a just war — meaning it was morally right to kill enemy soldiers in combat in order to win it.</p>
+<p class="pair-why">Killing is always wrong, except in the war you approve of?</p>
+<p class="pair-field">If you want to know more about this, look into just war theory.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Basic sanitation and medicine are, generally speaking, good things for a society.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Homosexuality is wrong because it goes against nature.</p>
+<p class="pair-why">Unnatural is bad, except when it&#x27;s basic sanitation?</p>
+<p class="pair-field">If you want to know more about this, look into the naturalistic fallacy.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>In certain situations, it makes sense to favor someone as a form of compensation for past harms suffered.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>People should always be judged exclusively on their own merit, without any exception.</p>
+<p class="pair-why">Compensation for past harm, yet merit with no exceptions?</p>
+<p class="pair-field">If you want to know more about this, look into affirmative action and distributive justice.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Every person should be able to express their opinion or political position in complete physical safety, including people I disagree with profoundly.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I think that, in certain cases, it&#x27;s acceptable or understandable for political opponents to be physically attacked or threatened, when their ideas are dangerous enough.</p>
+<p class="pair-why">No one should suffer political violence, except those I disagree with?</p>
+<p class="pair-field">If you want to know more about this, look into the political philosophy of violence and the paradox of tolerance.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Historically, certain racial groups have had, and still have, less access to education and opportunity because of structural discrimination.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I&#x27;m against any racial quota policy in universities or jobs, because the only thing that should count is individual merit.</p>
+<p class="pair-why">Acknowledges the historical inequality, but rejects any correction for it?</p>
+<p class="pair-field">If you want to know more about this, look into racism, historical debt, and affirmative action.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>A person&#x27;s birthplace is an accident of fate, and shouldn&#x27;t, by itself, determine what life opportunities they deserve to have.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I&#x27;m against immigrants entering my country, even ones fleeing war or extreme poverty.</p>
+<p class="pair-why">Birthplace shouldn&#x27;t determine opportunity, except in your own country?</p>
+<p class="pair-field">If you want to know more about this, look into xenophobia, the ethics of immigration, cosmopolitanism, and globalization.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>A human life on the other side of the world is worth, morally, the same as a human life near me.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>We should care about and mobilize much more for tragedies in my own country than for tragedies elsewhere, even when people in other countries are worse off.</p>
+<p class="pair-why">Lives are worth the same, but we should prioritize our own?</p>
+<p class="pair-field">If you want to know more about this, look into moral cosmopolitanism and partiality and impartiality in ethics.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Changes of government, even ones I disagree with profoundly, should always happen within constitutional and electoral rules, never through institutional rupture.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>If institutions and the electoral outcome aren&#x27;t, in my view, adequately protecting the country, a military intervention to &quot;correct course&quot; would be justified.</p>
+<p class="pair-why">The rules always apply, except when the outcome doesn&#x27;t suit you?</p>
+<p class="pair-field">If you want to know more about this, look into democratic theory.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Men and women should have the same legal rights and the same opportunities in society.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I think it&#x27;s normal for certain important decisions in a family or relationship to always belong to the man, because that&#x27;s how it should be.</p>
+<p class="pair-why">Equal rights, except at home?</p>
+<p class="pair-field">If you want to know more about this, look into feminist philosophy.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Each person has more authority than anyone else to say who they are and how they want to be called and treated.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I refuse to call a trans person by the name and pronoun they ask for, because I think only their birth certificate should decide that.</p>
+<p class="pair-why">Each person decides who they are, except that person?</p>
+<p class="pair-field">If you want to know more about this, look into the philosophy of gender identity.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Every accused person should always have the right to a defense and the possibility that the accusation is wrong, before any legal or social condemnation.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I think it&#x27;s great when people cancel or pile onto someone who said absurd things on social media, or when alleged criminals are caught and roughed up by the population — they deserve it.</p>
+<p class="pair-why">Due process, except when &quot;they deserve it&quot;?</p>
+<p class="pair-field">If you want to know more about this, look into retributive justice.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>If someone is being harmed, no matter where in the world they live, we should help.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>In a remote indigenous tribe with no contact with the outside world, some people are suffering from a serious disease; we already have the cure, and we should bring it to them to help.</p>
+<p class="pair-why">Always help, except those who chose to live isolated?</p>
+<p class="pair-field">If you want to know more about this, look into the ethics of humanitarian intervention and anthropology.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>I recognize that the easier it is to access a firearm, the greater the risk it will be used in a moment of anger or crisis, with irreversible consequences.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I am fully in favor of firearm ownership for any civilian.</p>
+<p class="pair-why">Recognizes the risk, yet is fully in favor anyway?</p>
+<p class="pair-field">If you want to know more about this, look into gun-control policy.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-6-en" style="--part-color: var(--ethical-yellow);">
+<p class="part-eyebrow">PART 6</p>
+<h2>Money, work, and economics</h2>
+<p class="part-intro">Taxes, wealth, protectionism, and merit — the economic trade-offs almost everyone carries without noticing.</p>
+<div class="pair-grid">
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>A person shouldn&#x27;t accumulate a fortune so large that it alone could solve serious social problems for millions of people, and still choose not to.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I&#x27;m against any extra tax on huge fortunes or billionaire inheritances, because everyone has a total right to what they&#x27;ve accumulated, no matter the size.</p>
+<p class="pair-why">Thinks it&#x27;s wrong to hoard that much, yet rejects anything that would change it?</p>
+<p class="pair-field">If you want to know more about this, look into effective altruism.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>I like buying cheaper products, even ones from another country, since it benefits my budget and lets me spend my income more efficiently.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I&#x27;m fully in favor of protectionist barriers to protect national industry jobs, even if that makes products more expensive for me as a consumer.</p>
+<p class="pair-why">Wants low prices and protectionism at the same time?</p>
+<p class="pair-field">If you want to know more about this, look into the political economy of trade.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Each person should keep the entirety of the money they earn, without the State taking any part of it.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>The State should offer universal, top-quality healthcare, education, and social security for everyone.</p>
+<p class="pair-why">No one should pay, yet the state should provide everything?</p>
+<p class="pair-field">If you want to know more about this, look into political philosophy and distributive justice.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Public positions should go to whoever is most qualified, through a transparent process.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I think it&#x27;s normal to recommend a relative or close friend for a public position, even when they aren&#x27;t the most qualified candidate, since everyone can improve their skills later anyway.</p>
+<p class="pair-why">Transparent merit, except for your cousin?</p>
+<p class="pair-field">If you want to know more about this, look into public-service ethics.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-7-en" style="--part-color: var(--ethical-red);">
+<p class="part-eyebrow">PART 7</p>
+<h2>Relationships and personal conduct</h2>
+<p class="part-intro">Sex, monogamy, betrayal, honor: the principles we state versus what we actually practice or tolerate.</p>
+<div class="pair-grid">
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>An adult&#x27;s sex life, as long as it involves other consenting adults, shouldn&#x27;t be judged or regulated by anyone else.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I morally judge people whose sex life is very different from mine, even knowing it&#x27;s a consensual choice between adults.</p>
+<p class="pair-why">No one should judge, except me?</p>
+<p class="pair-field">If you want to know more about this, look into ethical liberalism.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Any offense to someone&#x27;s reputation or &quot;honor&quot;, however serious it may seem, should always be resolved without physical violence.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I find it justifiable for a person to physically attack someone who &quot;dishonored&quot; them or someone in their family.</p>
+<p class="pair-why">No offense justifies violence, except that one?</p>
+<p class="pair-field">If you want to know more about this, look into honor culture.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Each couple, or group of partners, should be free to define their own relationship rules, as long as everyone involved consents.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I morally judge people in consensual non-monogamous relationships, even knowing everyone involved consents freely.</p>
+<p class="pair-why">Freedom to set the rules, except those rules?</p>
+<p class="pair-field">If you want to know more about this, look into the ethics of polyamory.</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>What matters most for a child&#x27;s well-being is receiving love, care, and stability, not the specific makeup of the family.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I&#x27;m against same-sex couples being able to adopt children, even when they&#x27;re fully capable of offering a loving, stable home.</p>
+<p class="pair-why">What matters is love and stability, except from that couple?</p>
+<p class="pair-field">If you want to know more about this, look into family ethics.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Betraying a romantic partner&#x27;s trust is one of the worst kinds of harm you can cause in a relationship.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I have cheated (or think I would) on my partner in secret, figuring &quot;what they don&#x27;t know won&#x27;t hurt them&quot;.</p>
+<p class="pair-why">One of the worst possible harms, but you&#x27;d still do it?</p>
+<p class="pair-field">If you want to know more about this, look into relationship ethics and akrasia (weakness of will).</p>
+</div>
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>Someone&#x27;s appearance is essential for knowing whether they deserve respect.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>A person&#x27;s moral worth depends on who they are inside — character, actions, intentions — not on appearance (clothes, hair, beard, tattoos).</p>
+<p class="pair-why">Appearance is essential, yet also defines nothing?</p>
+<p class="pair-field">If you want to know more about this, look into the moral psychology of judgment.</p>
+</div>
+</div>
+</section>
+<section class="part" id="part-8-en" style="--part-color: var(--ethical-teal);">
+<p class="part-eyebrow">PART 8</p>
+<h2>Culture and identity</h2>
+<p class="part-intro">Language, sport, and art — where the value we assign to each of them actually comes from.</p>
+<div class="pair-grid">
+<div class="pair-card contradiction">
+<span class="severity-tag contradiction">Contradiction</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>No language or dialect is more special than another.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I think certain dialects or accents (like ones from rural areas or peripheries) are a &quot;wrong&quot; way of speaking.</p>
+<p class="pair-why">No dialect is more special, except the one from the countryside?</p>
+<p class="pair-field">If you want to know more about this, look into sociolinguistics and linguicism.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>I value amateur athletes and amateur sports and I do (or would) watch them, since strength and technique aren&#x27;t always what matters most.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I prefer to follow only men&#x27;s sports, because I consider them to have a higher technical level than women&#x27;s sports.</p>
+<p class="pair-why">Technique doesn&#x27;t always matter, except for women&#x27;s football?</p>
+<p class="pair-field">If you want to know more about this, look into the sociology of sport and sexism.</p>
+</div>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
+<p class="pair-stmt"><span class="pair-letter">A</span>What matters in a work of art is the final result: the emotion, beauty, or reflection it provokes in whoever experiences it.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>I refuse to consider any image, music, or text generated by artificial intelligence &quot;real art&quot;, even if, without knowing its origin, that same work would genuinely move me.</p>
+<p class="pair-why">What matters is the result, except when it comes from an AI?</p>
+<p class="pair-field">If you want to know more about this, look into philosophy of art.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="page-footer">
+  <div class="footer-btn-row">
+    <button class="cta" onclick="window.close()">← Back to the result</button>
+    <a class="secondary-btn" href="index.html">↻ Retake the Check-up</a>
+  </div>
+</footer>
+</div>
+
+<script>
+function detectMapLang(){
+  try {
+    const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for(const l of langs){ if(l && /^pt/i.test(l)) return 'pt'; }
+  } catch(e){}
+  return 'en';
+}
+
+let mapLang = detectMapLang();
+
+function applyMapLang(){
+  const isEn = mapLang === 'en';
+  document.documentElement.lang = isEn ? 'en' : 'pt-BR';
+  document.getElementById('content-pt').style.display = isEn ? 'none' : '';
+  document.getElementById('content-en').style.display = isEn ? '' : 'none';
+  document.getElementById('lang-prompt').textContent = isEn ? 'Language / Idioma:' : 'Idioma / Language:';
+  document.getElementById('lang-toggle-btn').textContent = isEn ? 'Mudar para Portugu\u00eas' : 'Switch to English';
+  document.title = isEn
+    ? 'Test Map | Philosophical Check-up'
+    : 'Mapa do Teste | Check-up Filos\u00f3fico';
+}
+
+function toggleMapLang(){
+  mapLang = (mapLang === 'en') ? 'pt' : 'en';
+  applyMapLang();
+}
+
+applyMapLang();
+</script>
+
+</body>
+</html>
