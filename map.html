@@ -4,15 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mapa do Teste | Check-up Filosófico</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<meta name="description" content="O mapa do Check-up Filosófico: as 100 afirmações e os cruzamentos que revelam contradições e tensões entre elas, em português e inglês.">
+<link rel="canonical" href="https://coherencetest.biblioverse.org/map.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root {
     --ethical-blue: #2A52BE;
     --ethical-yellow: #D97706;
     --ethical-red: #DC2626;
     --ethical-teal: #0D9488;
+    /* darker versions of the same colors, for text */
+    --text-yellow: #92400E;
+    --text-red: #B91C1C;
+    --text-teal: #0F766E;
 
     --bg: #f8f9fa;
     --panel: #ffffff;
@@ -120,7 +125,8 @@
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    color: var(--part-color, var(--ethical-blue));
+    color: var(--ink-dim);
+    color: color-mix(in srgb, var(--part-color, var(--ethical-blue)) 65%, black);
     margin: 0 0 8px;
   }
   section.part h2 {
@@ -344,8 +350,8 @@
     border-radius: 12px;
     margin-bottom: 10px;
   }
-  .severity-tag.contradiction { background: rgba(220,38,38,0.1); color: var(--ethical-red); }
-  .severity-tag.tension { background: rgba(217,119,6,0.12); color: var(--ethical-yellow); }
+  .severity-tag.contradiction { background: rgba(220,38,38,0.1); color: var(--text-red); }
+  .severity-tag.tension { background: rgba(217,119,6,0.12); color: var(--text-yellow); }
   .pair-stmt {
     font-family: var(--sans);
     font-size: 14.5px;
@@ -451,17 +457,17 @@
 <p class="pair-why">Aceita a evolução, exceto a parte sobre nós?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre biologia evolutiva.</p>
 </div>
-<div class="pair-card contradiction">
-<span class="severity-tag contradiction">Contradição</span>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tensão a refletir</span>
 <p class="pair-stmt"><span class="pair-letter">A</span>Se for seguro, eliminar geneticamente doenças hereditárias graves deveria ser permitido.</p>
 <p class="pair-stmt"><span class="pair-letter">B</span>Sou contra ampliar capacidades humanas além do &quot;natural&quot; (próteses, implantes ou alterações genéticas), mesmo quando isso é feito de forma segura.</p>
-<p class="pair-why">Aprova eliminar doenças por genética, mas rejeita qualquer alteração além do natural?</p>
+<p class="pair-why">Tratar, sim; aprimorar, não: onde fica a linha?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre transumanismo e bioética.</p>
 </div>
 <div class="pair-card tension">
 <span class="severity-tag tension">Tensão a refletir</span>
 <p class="pair-stmt"><span class="pair-letter">A</span>Trazer uma nova pessoa ao mundo significa condená-la a sofrer em algum grau, sem que ela tenha pedido ou consentido com isso.</p>
-<p class="pair-stmt"><span class="pair-letter">B</span>As pessoas podem querer ter filhos sem sentir que isso levanta alguma questão moral relevante sobre impor uma vida, com todo o sofrimento que ela inevitavelmente incluirá, a alguém que não pôde consentir.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>As pessoas deveriam poder ter filhos sem sentir que isso levanta alguma questão moral relevante sobre impor uma vida, com todo o sofrimento que ela inevitavelmente incluirá, a alguém que não pôde consentir.</p>
 <p class="pair-why">Nasceu sem pedir, vai sofrer sem ter escolhido — e daí?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre antinatalismo.</p>
 </div>
@@ -482,7 +488,7 @@
 <div class="pair-card contradiction">
 <span class="severity-tag contradiction">Contradição</span>
 <p class="pair-stmt"><span class="pair-letter">A</span>Sou contra causar sofrimento aos animais de forma desnecessária ou só por prazer.</p>
-<p class="pair-stmt"><span class="pair-letter">B</span>Como carne com regularidade, mesmo tendo fácil acesso a alternativas de produtos sem origem animal viáveis no meu dia a dia, como por exemplo proteína de soja.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Como carne com regularidade, mesmo tendo fácil acesso, no meu dia a dia, a alternativas viáveis sem origem animal, como a proteína de soja.</p>
 <p class="pair-why">Contra o sofrimento evitável, mas a favor dele à mesa?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre sencientismo.</p>
 </div>
@@ -628,9 +634,9 @@
 </div>
 <div class="pair-card contradiction">
 <span class="severity-tag contradiction">Contradição</span>
-<p class="pair-stmt"><span class="pair-letter">A</span>Toda pessoa deveria poder expressar sua opinião ou posição política com total segurança física, inclusive quem eu discordo profundamente.</p>
+<p class="pair-stmt"><span class="pair-letter">A</span>Toda pessoa deveria poder expressar sua opinião ou posição política com total segurança física, inclusive aquelas de quem eu discordo profundamente.</p>
 <p class="pair-stmt"><span class="pair-letter">B</span>Acho que, em certos casos, é aceitável ou compreensível que opositores políticos sejam agredidos ou ameaçados fisicamente, quando as ideias deles são perigosas o suficiente.</p>
-<p class="pair-why">Ninguém deveria sofrer violência política, exceto quem eu discordo?</p>
+<p class="pair-why">Ninguém deveria sofrer violência política, exceto aqueles de quem eu discordo?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre filosofia política da violência e paradoxo da intolerância.</p>
 </div>
 <div class="pair-card tension">
@@ -656,7 +662,7 @@
 </div>
 <div class="pair-card contradiction">
 <span class="severity-tag contradiction">Contradição</span>
-<p class="pair-stmt"><span class="pair-letter">A</span>Mudanças de governo, mesmo as que eu discordo profundamente, deveriam acontecer sempre dentro das regras constitucionais e eleitorais, nunca por meio de rupturas institucionais.</p>
+<p class="pair-stmt"><span class="pair-letter">A</span>Mudanças de governo, mesmo aquelas de que eu discordo profundamente, deveriam acontecer sempre dentro das regras constitucionais e eleitorais, nunca por meio de rupturas institucionais.</p>
 <p class="pair-stmt"><span class="pair-letter">B</span>Se as instituições e o resultado eleitoral não estiverem, na minha visão, protegendo adequadamente o país, uma intervenção das forças armadas para &quot;corrigir o rumo&quot; seria justificável.</p>
 <p class="pair-why">As regras valem sempre, exceto quando o resultado não agrada?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre teoria democrática.</p>
@@ -678,7 +684,7 @@
 <div class="pair-card contradiction">
 <span class="severity-tag contradiction">Contradição</span>
 <p class="pair-stmt"><span class="pair-letter">A</span>Toda pessoa acusada deveria sempre ter direito à defesa e à possibilidade de que a acusação esteja errada, antes de qualquer condenação legal ou social.</p>
-<p class="pair-stmt"><span class="pair-letter">B</span>Acho legal quando as pessoas cancelam ou linicham alguém que falou coisas absurdas nas redes sociais, ou quando bandidos são pegos e agredidos pela população — eles merecem.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acho legal quando as pessoas cancelam ou lincham alguém que falou coisas absurdas nas redes sociais, ou quando supostos criminosos são pegos e agredidos pela população — eles merecem.</p>
 <p class="pair-why">Devido processo, exceto quando &quot;eles merecem&quot;?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre justiça retributiva.</p>
 </div>
@@ -719,7 +725,7 @@
 </div>
 <div class="pair-card tension">
 <span class="severity-tag tension">Tensão a refletir</span>
-<p class="pair-stmt"><span class="pair-letter">A</span>Cada pessoa deveria manter a totalidade de dinheiro que ganha, sem que o Estado tome nenhuma parte disso.</p>
+<p class="pair-stmt"><span class="pair-letter">A</span>Cada pessoa deveria manter a totalidade do dinheiro que ganha, sem que o Estado tome nenhuma parte disso.</p>
 <p class="pair-stmt"><span class="pair-letter">B</span>O Estado deveria oferecer saúde, educação e seguridade social universais de altíssima qualidade para todos.</p>
 <p class="pair-why">Ninguém deveria pagar, mas o Estado deveria oferecer tudo?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre filosofia política e justiça distributiva.</p>
@@ -727,7 +733,7 @@
 <div class="pair-card tension">
 <span class="severity-tag tension">Tensão a refletir</span>
 <p class="pair-stmt"><span class="pair-letter">A</span>Cargos públicos deveriam ir para quem é mais qualificado, através de um processo transparente.</p>
-<p class="pair-stmt"><span class="pair-letter">B</span>Acho normal indicar um parente ou amigo próximo para um cargo público, mesmo sem ele ser o candidato mais qualificado, afinal todos podemos aprimorar nossas habilidades depois.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acho normal indicar um parente ou amigo próximo para um cargo público, mesmo sem ele ser o candidato mais qualificado; afinal, todos podemos aprimorar nossas habilidades depois.</p>
 <p class="pair-why">Mérito transparente, exceto pro seu primo?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre ética do serviço público.</p>
 </div>
@@ -748,7 +754,7 @@
 <div class="pair-card contradiction">
 <span class="severity-tag contradiction">Contradição</span>
 <p class="pair-stmt"><span class="pair-letter">A</span>Toda ofensa à reputação ou &quot;honra&quot; de alguém, por mais grave que pareça, deveria ser sempre resolvida sem violência física.</p>
-<p class="pair-stmt"><span class="pair-letter">B</span>Acho justificável que uma pessoa agrida fisicamente alguém que &quot;desonrou&quot; ele ou alguém da sua família.</p>
+<p class="pair-stmt"><span class="pair-letter">B</span>Acho justificável que uma pessoa agrida fisicamente alguém que &quot;desonrou&quot; essa pessoa ou alguém da família dela.</p>
 <p class="pair-why">Nenhuma ofensa justifica violência, exceto essa?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre cultura da honra.</p>
 </div>
@@ -775,7 +781,7 @@
 </div>
 <div class="pair-card contradiction">
 <span class="severity-tag contradiction">Contradição</span>
-<p class="pair-stmt"><span class="pair-letter">A</span>A aparência de alguém é fundamental para sabermos se ela merece respeito.</p>
+<p class="pair-stmt"><span class="pair-letter">A</span>A aparência de alguém é fundamental para sabermos se essa pessoa merece respeito.</p>
 <p class="pair-stmt"><span class="pair-letter">B</span>O valor moral de uma pessoa depende de quem ela é por dentro — caráter, ações, intenções — não da aparência (roupa, cabelo, barba, tatuagens).</p>
 <p class="pair-why">A aparência é fundamental, mas também não define nada?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre psicologia moral do julgamento.</p>
@@ -796,7 +802,7 @@
 </div>
 <div class="pair-card tension">
 <span class="severity-tag tension">Tensão a refletir</span>
-<p class="pair-stmt"><span class="pair-letter">A</span>Valorizo os atletas amadores e o esporte amador e os assisto(ria), afinal, força e técnica nem sempre são o mais importante.</p>
+<p class="pair-stmt"><span class="pair-letter">A</span>Valorizo os atletas amadores e o esporte amador, e assisto (ou assistiria) a eles; afinal, força e técnica nem sempre são o mais importante.</p>
 <p class="pair-stmt"><span class="pair-letter">B</span>Prefiro acompanhar apenas esportes masculinos, porque considero que têm um nível técnico superior ao dos esportes femininos.</p>
 <p class="pair-why">Técnica nem sempre importa, exceto pro futebol feminino?</p>
 <p class="pair-field">Se quiser saber mais sobre essa questão, pesquise sobre sociologia do esporte e sexismo.</p>
@@ -874,11 +880,11 @@
 <p class="pair-why">Accepts evolution, except the part about us?</p>
 <p class="pair-field">If you want to know more about this, look into evolutionary biology.</p>
 </div>
-<div class="pair-card contradiction">
-<span class="severity-tag contradiction">Contradiction</span>
+<div class="pair-card tension">
+<span class="severity-tag tension">Tension to reflect on</span>
 <p class="pair-stmt"><span class="pair-letter">A</span>If it were safe, eliminating serious hereditary diseases through genetic editing should be allowed.</p>
 <p class="pair-stmt"><span class="pair-letter">B</span>I&#x27;m against expanding human capabilities beyond what&#x27;s &quot;natural&quot; (prostheses, implants, or genetic alterations), even when done safely.</p>
-<p class="pair-why">Approves eliminating disease through genetics, but rejects any change beyond the natural?</p>
+<p class="pair-why">Treating, yes; enhancing, no: where is the line?</p>
 <p class="pair-field">If you want to know more about this, look into transhumanism and bioethics.</p>
 </div>
 <div class="pair-card tension">

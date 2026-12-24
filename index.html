@@ -3,22 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Check-up Filosófico — Você Pensa Corretamente?</title>
+<title>Check-up Filosófico | Você pensa corretamente?</title>
+<meta name="description" content="Encontre contradições entre as suas próprias crenças e ações. Teste com 100 afirmações, em português e inglês.">
+<link rel="canonical" href="https://coherencetest.biblioverse.org/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Check-up Filosófico | Philosophical Check-up">
 <meta property="og:description" content="Encontre contradições entre suas próprias crenças e ações. / Find the contradictions between your own beliefs and actions.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://coherencetest.biblioverse.org/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Check-up Filosófico | Philosophical Check-up">
 <meta name="twitter:description" content="Encontre contradições entre suas próprias crenças e ações. / Find the contradictions between your own beliefs and actions.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root {
     --ethical-blue: #2A52BE;
     --ethical-yellow: #D97706;
     --ethical-red: #DC2626;
     --ethical-teal: #0D9488;
+    /* darker versions of the same colors, for text */
+    --text-yellow: #92400E;
+    --text-red: #B91C1C;
+    --text-teal: #0F766E;
 
     --bg: #f8f9fa;
     --panel: #ffffff;
@@ -174,7 +180,7 @@
     font-family: var(--sans);
     font-weight: 600;
     font-size: 15px;
-    background: linear-gradient(105deg, var(--ethical-blue), #3b82f6 50%, var(--ethical-red));
+    background: linear-gradient(105deg, var(--ethical-blue), #2563eb 50%, var(--ethical-red));
     color: #ffffff;
     border: none;
     padding: 12px 28px;
@@ -356,6 +362,9 @@
   .share-row { display: flex; gap: 10px; margin-top: 12px; }
   .share-row input { flex: 1; border: 1px solid var(--line); padding: 10px 14px; border-radius: 20px; font: inherit; color: var(--ink); min-width: 0; }
 
+  .share-warning { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; font-weight: 600; color: var(--ink-dim); }
+  .storage-note { margin: 20px 0; padding: 14px 16px; border-radius: 10px; background: var(--panel-2); text-align: center; }
+  .storage-note p { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: var(--ink-dim); }
   .restart-btn-wrap { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); text-align: center; }
 
   .credits-footer {
@@ -386,8 +395,8 @@
   .score-summary { display: flex; gap: 14px; justify-content: center; margin: 24px 0 8px; flex-wrap: wrap; }
   .score-pill { padding: 14px 26px; border-radius: 14px; background: var(--panel-2); text-align: center; min-width: 120px; }
   .score-pill .num { font-size: 30px; font-weight: 700; display: block; line-height: 1.1; }
-  .score-pill.contradiction .num { color: var(--ethical-red); }
-  .score-pill.tension .num { color: var(--ethical-yellow); }
+  .score-pill.contradiction .num { color: var(--text-red); }
+  .score-pill.tension .num { color: var(--text-yellow); }
   .score-pill.doubts .num { color: var(--muted); }
   .doubts-list { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin: 0 0 8px; }
   .score-pill .lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
@@ -402,8 +411,8 @@
     border-radius: 12px;
     margin-bottom: 10px;
   }
-  .severity-badge.contradiction { background: rgba(220,38,38,0.1); color: var(--ethical-red); }
-  .severity-badge.tension { background: rgba(217,119,6,0.12); color: var(--ethical-yellow); }
+  .severity-badge.contradiction { background: rgba(220,38,38,0.1); color: var(--text-red); }
+  .severity-badge.tension { background: rgba(217,119,6,0.12); color: var(--text-yellow); }
 
   .tension-card {
     border: 1px solid var(--line);
@@ -486,6 +495,10 @@
   }
   .qblock-active { padding: 22px 24px; }
   .qblock-collapsed {
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    text-align: left;
     padding: 13px 18px;
     cursor: pointer;
     display: flex;
@@ -518,8 +531,8 @@
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .answer-badge.agree { background: rgba(13,148,136,0.12); color: var(--ethical-teal); }
-  .answer-badge.disagree { background: rgba(220,38,38,0.1); color: var(--ethical-red); }
+  .answer-badge.agree { background: rgba(13,148,136,0.12); color: var(--text-teal); }
+  .answer-badge.disagree { background: rgba(220,38,38,0.1); color: var(--text-red); }
   .answer-badge.neutral { background: rgba(95,99,104,0.12); color: var(--muted); }
   .qtext-inline { font-size: 18px; margin: 0 0 22px; }
   .lang-btn-inline { padding: 5px 12px; font-size: 12px; }
@@ -548,6 +561,7 @@
   .opt-btn-h.selected { border-color: var(--ethical-yellow); background: rgba(217,119,6,0.08); }
   @media (max-width: 480px) {
     .answer-row { flex-direction: column; }
+    .answer-badge { white-space: normal; text-align: center; max-width: 45%; }
   }
 
   /* hover-triggered floating tooltip for help */
@@ -608,6 +622,8 @@ let currentLang = detectLang();
 })();
 
 const UI_PT = {
+  pageTitle:'Check-up Filosófico | Você pensa corretamente?',
+  pageDescription:'Encontre contradições entre as suas próprias crenças e ações. Teste com 100 afirmações, em português e inglês.',
   kickerIntro:'CHECK-UP FILOSÓFICO',
   titleIntro:'Você pensa corretamente?',
   ledeIntro:'A maioria das pessoas tem crenças e hábitos que, colocados lado a lado, não se sustentam muito bem juntos. Este teste não julga se as suas posições estão "certas": ele cruza as suas próprias respostas em busca de contradições e tensões lógicas entre elas.',
@@ -618,12 +634,16 @@ const UI_PT = {
     ['4','Contradições e tensões','Algumas são contradições diretas; outras são convites à reflexão, não vereditos fechados.'],
   ],
   ctaStart:'Começar o check-up',
-  privacyNote:'Nenhum dado é coletado neste teste. Suas respostas são processadas apenas no seu próprio navegador.',
+  privacyNote:'As suas respostas não são coletadas nem enviadas. Elas ficam guardadas só neste aparelho, nesta aba do navegador, para não se perderem se a página recarregar, e você pode apagá-las quando quiser. O serviço que hospeda o site (GitHub Pages) registra o endereço IP das visitas, por segurança.',
   backBtn:'← Voltar',
   progressLabel:'Afirmação',
   restartBtn:'↻ Refazer o check-up',
+  storageNote:'As suas respostas estão guardadas só neste aparelho, nesta aba do navegador, para não se perderem se a página recarregar. Se outras pessoas usam este aparelho, apague-as ao terminar.',
+  eraseBtn:'Apagar minhas respostas',
+  eraseConfirm:'Apagar todas as suas respostas deste aparelho? Não dá para desfazer.',
   shareTitle:'Compartilhe seu resultado',
   shareText:'Seu resultado neste check-up filosófico:',
+  shareWarning:'Atenção: o link contém as suas respostas. Quem receber o link pode descobrir o que você respondeu.',
   copyLink:'Copiar link do resultado',
   linkCopied:'✓ Link copiado!',
   mapButton:'Ver o mapa completo do teste',
@@ -644,7 +664,7 @@ const UI_PT = {
   scoreDoubts:'Dúvidas',
   doubtsHeading:'Afirmações marcadas como "não tenho certeza"',
   doubtsNote:'Isso não é uma contradição — é só um registro do que você mesmo sinalizou como incerto, caso queira voltar e pensar sobre isso com mais calma.',
-  doubtsNoteHigh:'Você marcou bastante afirmações como incertas — pode valer a pena voltar nelas com mais calma, num outro momento.',
+  doubtsNoteHigh:'Você marcou muitas afirmações como incertas — pode valer a pena voltar nelas com mais calma, num outro momento.',
   thermoLabel:'Termômetro de contradições',
   tier0:'Nenhuma contradição nem tensão relevante. Você pensa de forma completamente coerente — um gênio da lógica! Parabéns.',
   tier0Caveat:'Sua pontuação de contradições e tensões é zero — mas você deixou tantas afirmações em aberto que ainda não dá pra te chamar de pensador(a) impecável: falta se posicionar mais pra essa coerência valer de verdade.',
@@ -656,7 +676,7 @@ const UI_PT = {
   tier5:'Inconsistências espalhadas por boa parte da sua visão de mundo.',
   tier6:'Praticamente toda posição sua entra em conflito com outra — dificilmente dá pra pensar de forma menos coerente do que isso.',
   doubtsTier1:'É normal ter algumas dúvidas — ninguém precisa ter uma opinião fechada sobre tudo.',
-  doubtsTier2:'Você deixou bastante afirmações em aberto — vale voltar nelas com calma, quando puder.',
+  doubtsTier2:'Você deixou muitas afirmações em aberto — vale voltar nelas com calma, quando puder.',
   doubtsTier3:'Você deixou uma parte muito grande do teste sem uma posição clara. Pode valer a pena refletir mais sobre suas próprias ações e escolhas no mundo — e talvez estudar um pouco de filosofia (ou outras áreas do conhecimento) para pensar com mais ferramentas sobre si mesmo e sobre a vida.',
   moralTestKicker:'VÁ MAIS FUNDO',
   moralTestLede:'Para saber sua visão moral, faça o Teste de Visão Moral.',
@@ -675,6 +695,8 @@ const UI_PT = {
 };
 
 const UI_EN = {
+  pageTitle:'Philosophical Check-up | Do you think correctly?',
+  pageDescription:'Find the contradictions between your own beliefs and actions. A test with 100 statements, in English and Portuguese.',
   kickerIntro:'PHILOSOPHICAL CHECK-UP',
   titleIntro:'Do you think correctly?',
   ledeIntro:'Most people hold beliefs and habits that, placed side by side, do not sit together very comfortably. This test does not judge whether your positions are "right": it cross-checks your own answers looking for contradictions and logical tensions between them.',
@@ -685,12 +707,16 @@ const UI_EN = {
     ['4','Contradictions and tensions','Some are direct contradictions; others are invitations to reflect, not closed verdicts.'],
   ],
   ctaStart:'Start the check-up',
-  privacyNote:'No data is collected in this test. Your answers are processed only within your own browser.',
+  privacyNote:'Your answers are not collected or sent anywhere. They are kept only on this device, in this browser tab, so they are not lost if the page reloads, and you can erase them whenever you like. The service that hosts this site (GitHub Pages) logs the IP address of each visit, for security.',
   backBtn:'← Back',
   progressLabel:'Statement',
   restartBtn:'↻ Retake the check-up',
+  storageNote:'Your answers are kept only on this device, in this browser tab, so they are not lost if the page reloads. If other people use this device, erase them when you finish.',
+  eraseBtn:'Erase my answers',
+  eraseConfirm:'Erase all your answers from this device? This cannot be undone.',
   shareTitle:'Share your result',
   shareText:'Your result in this philosophical check-up:',
+  shareWarning:'Please note: the link contains your answers. Anyone who has it can find out what you answered.',
   copyLink:'Copy result link',
   linkCopied:'✓ Link copied!',
   mapButton:'See the full test map',
@@ -815,7 +841,7 @@ const STATEMENTS = {
          helpEn:`<p>This can mean two quite different things: (1) everything has a cause, so in principle the future is already "set" by the laws of physics, or (2) there is a plan or purpose behind your life. Answer with whichever sense feels right to you.</p>` },
   x1a: { pt:`Sou contra causar sofrimento aos animais de forma desnecessária ou só por prazer.`,
          en:`I'm against causing suffering to animals unnecessarily or just for pleasure.` },
-  x1b: { pt:`Como carne com regularidade, mesmo tendo fácil acesso a alternativas de produtos sem origem animal viáveis no meu dia a dia, como por exemplo proteína de soja.`,
+  x1b: { pt:`Como carne com regularidade, mesmo tendo fácil acesso, no meu dia a dia, a alternativas viáveis sem origem animal, como a proteína de soja.`,
          en:`I eat meat regularly, even though I have easy access to viable animal-free alternatives in my daily life, such as soy-based protein.`,
          helpPt:`<p>Se você vive uma situação de subsistência real, sem alternativa viável disponível, essa frase não se aplica a você — marque "não tenho certeza".</p>`,
          helpEn:`<p>If you live in a genuine subsistence situation with no real alternative available, this statement doesn't apply to you — mark "not sure".</p>` },
@@ -867,9 +893,9 @@ const STATEMENTS = {
          en:`I'm against expanding human capabilities beyond what's "natural" (prostheses, implants, or genetic alterations), even when done safely.` },
   z7a: { pt:`Trazer uma nova pessoa ao mundo significa condená-la a sofrer em algum grau, sem que ela tenha pedido ou consentido com isso.`,
          en:`Bringing a new person into the world means condemning them to suffer to some degree, without them having asked for or consented to it.` },
-  z7b: { pt:`As pessoas podem querer ter filhos sem sentir que isso levanta alguma questão moral relevante sobre impor uma vida, com todo o sofrimento que ela inevitavelmente incluirá, a alguém que não pôde consentir.`,
+  z7b: { pt:`As pessoas deveriam poder ter filhos sem sentir que isso levanta alguma questão moral relevante sobre impor uma vida, com todo o sofrimento que ela inevitavelmente incluirá, a alguém que não pôde consentir.`,
          en:`People should be able to have children without feeling like this raises any relevant moral question about imposing a life — with all the suffering it will inevitably include — on someone who couldn't consent.` },
-  z8a: { pt:`Toda pessoa deveria poder expressar sua opinião ou posição política com total segurança física, inclusive quem eu discordo profundamente.`,
+  z8a: { pt:`Toda pessoa deveria poder expressar sua opinião ou posição política com total segurança física, inclusive aquelas de quem eu discordo profundamente.`,
          en:`Every person should be able to express their opinion or political position in complete physical safety, including people I disagree with profoundly.` },
   z8b: { pt:`Acho que, em certos casos, é aceitável ou compreensível que opositores políticos sejam agredidos ou ameaçados fisicamente, quando as ideias deles são perigosas o suficiente.`,
          en:`I think that, in certain cases, it's acceptable or understandable for political opponents to be physically attacked or threatened, when their ideas are dangerous enough.` },
@@ -885,7 +911,7 @@ const STATEMENTS = {
          en:`A human life on the other side of the world is worth, morally, the same as a human life near me.` },
   z12b: { pt:`Devemos nos importar e nos mobilizar muito mais com tragédias no meu próprio país do que com tragédias fora dele, mesmo que pessoas em outros países estejam em situações piores.`,
          en:`We should care about and mobilize much more for tragedies in my own country than for tragedies elsewhere, even when people in other countries are worse off.` },
-  z13a: { pt:`Mudanças de governo, mesmo as que eu discordo profundamente, deveriam acontecer sempre dentro das regras constitucionais e eleitorais, nunca por meio de rupturas institucionais.`,
+  z13a: { pt:`Mudanças de governo, mesmo aquelas de que eu discordo profundamente, deveriam acontecer sempre dentro das regras constitucionais e eleitorais, nunca por meio de rupturas institucionais.`,
          en:`Changes of government, even ones I disagree with profoundly, should always happen within constitutional and electoral rules, never through institutional rupture.` },
   z13b: { pt:`Se as instituições e o resultado eleitoral não estiverem, na minha visão, protegendo adequadamente o país, uma intervenção das forças armadas para "corrigir o rumo" seria justificável.`,
          en:`If institutions and the electoral outcome aren't, in my view, adequately protecting the country, a military intervention to "correct course" would be justified.` },
@@ -897,13 +923,13 @@ const STATEMENTS = {
          en:`I like buying cheaper products, even ones from another country, since it benefits my budget and lets me spend my income more efficiently.` },
   z17b: { pt:`Sou totalmente a favor de barreiras protecionistas para proteger empregos da indústria nacional, mesmo que isso deixe os produtos mais caros para mim como consumidor.`,
          en:`I'm fully in favor of protectionist barriers to protect national industry jobs, even if that makes products more expensive for me as a consumer.` },
-  z18a: { pt:`Cada pessoa deveria manter a totalidade de dinheiro que ganha, sem que o Estado tome nenhuma parte disso.`,
+  z18a: { pt:`Cada pessoa deveria manter a totalidade do dinheiro que ganha, sem que o Estado tome nenhuma parte disso.`,
          en:`Each person should keep the entirety of the money they earn, without the State taking any part of it.` },
   z18b: { pt:`O Estado deveria oferecer saúde, educação e seguridade social universais de altíssima qualidade para todos.`,
          en:`The State should offer universal, top-quality healthcare, education, and social security for everyone.` },
   z19a: { pt:`Cargos públicos deveriam ir para quem é mais qualificado, através de um processo transparente.`,
          en:`Public positions should go to whoever is most qualified, through a transparent process.` },
-  z19b: { pt:`Acho normal indicar um parente ou amigo próximo para um cargo público, mesmo sem ele ser o candidato mais qualificado, afinal todos podemos aprimorar nossas habilidades depois.`,
+  z19b: { pt:`Acho normal indicar um parente ou amigo próximo para um cargo público, mesmo sem ele ser o candidato mais qualificado; afinal, todos podemos aprimorar nossas habilidades depois.`,
          en:`I think it's normal to recommend a relative or close friend for a public position, even when they aren't the most qualified candidate, since everyone can improve their skills later anyway.` },
   z20a: { pt:`A vida sexual de um adulto, desde que envolva outros adultos que consentem, não deveria ser julgada nem regulada por mais ninguém.`,
          en:`An adult's sex life, as long as it involves other consenting adults, shouldn't be judged or regulated by anyone else.` },
@@ -915,7 +941,7 @@ const STATEMENTS = {
          en:`I think it's normal for certain important decisions in a family or relationship to always belong to the man, because that's how it should be.` },
   z23a: { pt:`Toda ofensa à reputação ou "honra" de alguém, por mais grave que pareça, deveria ser sempre resolvida sem violência física.`,
          en:`Any offense to someone's reputation or "honor", however serious it may seem, should always be resolved without physical violence.` },
-  z23b: { pt:`Acho justificável que uma pessoa agrida fisicamente alguém que "desonrou" ele ou alguém da sua família.`,
+  z23b: { pt:`Acho justificável que uma pessoa agrida fisicamente alguém que "desonrou" essa pessoa ou alguém da família dela.`,
          en:`I find it justifiable for a person to physically attack someone who "dishonored" them or someone in their family.` },
   z24a: { pt:`Cada casal, ou grupo de parceiros, deveria poder definir livremente as próprias regras de relacionamento, desde que todos os envolvidos consintam.`,
          en:`Each couple, or group of partners, should be free to define their own relationship rules, as long as everyone involved consents.` },
@@ -937,7 +963,7 @@ const STATEMENTS = {
          en:`Each person has more authority than anyone else to say who they are and how they want to be called and treated.` },
   z28b: { pt:`Me recuso a chamar uma pessoa trans pelo nome e pronome que ela pede, porque acho que só o registro de nascimento deveria decidir isso.`,
          en:`I refuse to call a trans person by the name and pronoun they ask for, because I think only their birth certificate should decide that.` },
-  z29a: { pt:`Valorizo os atletas amadores e o esporte amador e os assisto(ria), afinal, força e técnica nem sempre são o mais importante.`,
+  z29a: { pt:`Valorizo os atletas amadores e o esporte amador, e assisto (ou assistiria) a eles; afinal, força e técnica nem sempre são o mais importante.`,
          en:`I value amateur athletes and amateur sports and I do (or would) watch them, since strength and technique aren't always what matters most.` },
   z29b: { pt:`Prefiro acompanhar apenas esportes masculinos, porque considero que têm um nível técnico superior ao dos esportes femininos.`,
          en:`I prefer to follow only men's sports, because I consider them to have a higher technical level than women's sports.` },
@@ -959,13 +985,13 @@ const STATEMENTS = {
          en:`I believe that, without belief in a God who rewards good and punishes evil, most people wouldn't have a real reason to act ethically.` },
   z38a: { pt:`Toda pessoa acusada deveria sempre ter direito à defesa e à possibilidade de que a acusação esteja errada, antes de qualquer condenação legal ou social.`,
          en:`Every accused person should always have the right to a defense and the possibility that the accusation is wrong, before any legal or social condemnation.` },
-  z38b: { pt:`Acho legal quando as pessoas cancelam ou linicham alguém que falou coisas absurdas nas redes sociais, ou quando bandidos são pegos e agredidos pela população — eles merecem.`,
+  z38b: { pt:`Acho legal quando as pessoas cancelam ou lincham alguém que falou coisas absurdas nas redes sociais, ou quando supostos criminosos são pegos e agredidos pela população — eles merecem.`,
          en:`I think it's great when people cancel or pile onto someone who said absurd things on social media, or when alleged criminals are caught and roughed up by the population — they deserve it.` },
   z40a: { pt:`Se alguém está sendo prejudicado, não importa o lugar do mundo onde vive, devemos ajudar.`,
          en:`If someone is being harmed, no matter where in the world they live, we should help.` },
   z40b: { pt:`Numa tribo indígena remota, sem contato com o mundo exterior, algumas pessoas estão sofrendo de uma doença grave; já temos a cura, e deveríamos levá-la até eles para ajudá-los.`,
          en:`In a remote indigenous tribe with no contact with the outside world, some people are suffering from a serious disease; we already have the cure, and we should bring it to them to help.` },
-  z41a: { pt:`A aparência de alguém é fundamental para sabermos se ela merece respeito.`,
+  z41a: { pt:`A aparência de alguém é fundamental para sabermos se essa pessoa merece respeito.`,
          en:`Someone's appearance is essential for knowing whether they deserve respect.` },
   z41b: { pt:`O valor moral de uma pessoa depende de quem ela é por dentro — caráter, ações, intenções — não da aparência (roupa, cabelo, barba, tatuagens).`,
          en:`A person's moral worth depends on who they are inside — character, actions, intentions — not on appearance (clothes, hair, beard, tattoos).` },
@@ -1079,7 +1105,7 @@ const RULES = [
     bodyEn:`Doubting, in theory, that other minds exist (the classic philosophical "problem of other minds") while acting and feeling as though another person's pain is unquestionably real shows that this skepticism isn't taken seriously in practice — it's a purely theoretical exercise.` },
   { id:'z2', type:'match', items:['z2a','z2b'], vals:["agree", "agree"], severity:'tension',
     titlePt:`Qual critério decide quem merece proteção?`, titleEn:`Which criterion decides who deserves protection?`,
-    bodyPt:`Se o critério moral é a capacidade de sentir dor e ter consciência, um embrião sem qualquer estrutura neural ainda não a atende; rejeitar o aborto mesmo nesse estágio, com base nesse mesmo critério, é inconsistente — a menos que se explique por que outro critério (potencial, espécie) deveria valer aqui. Esse é o núcleo real do debate sobre aborto, por isso tratamos como tensão a refletir.`,
+    bodyPt:`Se o critério moral é a capacidade de sentir dor e ter consciência, um embrião sem qualquer estrutura neural ainda não o atende; rejeitar o aborto mesmo nesse estágio, com base nesse mesmo critério, é inconsistente — a menos que se explique por que outro critério (potencial, espécie) deveria valer aqui. Esse é o núcleo real do debate sobre aborto, por isso tratamos como tensão a refletir.`,
     bodyEn:`If the moral criterion is the capacity to feel pain and be conscious, an embryo with no neural structure yet doesn't meet it; rejecting abortion even at that stage, based on that same criterion, is inconsistent — unless some other criterion (potential, species) is argued to apply instead. This is the real core of the abortion debate, which is why we treat it as a tension to reflect on.` },
   { id:'z4', type:'match', items:['z4a','z4b'], vals:["agree", "agree"], severity:'contradiction',
     titlePt:`Aceita a evolução, exceto a parte sobre nós?`, titleEn:`Accepts evolution, except the part about us?`,
@@ -1089,16 +1115,16 @@ const RULES = [
     titlePt:`Um mundo sem sofrimento, exceto na natureza selvagem?`, titleEn:`A world without suffering, except in the wild?`,
     bodyPt:`Se o objetivo é um mundo sem sofrimento para qualquer ser capaz de sofrer, "em qualquer situação", o fato de o sofrimento ocorrer sem intervenção humana não muda sua intensidade real para quem o sente. Tratar sofrimento selvagem como moralmente irrelevante só por ser "natural" é inconsistente com o objetivo absoluto declarado na primeira frase — embora intervir de fato levante dilemas práticos enormes, sem consenso nem entre especialistas em bem-estar animal.`,
     bodyEn:`If the goal is a world without suffering for any being capable of suffering, "in any situation", the fact that the suffering happens without human intervention doesn't change its real intensity for whoever feels it. Treating wild suffering as morally irrelevant just because it's "natural" is inconsistent with the absolute goal stated in the first sentence — though actually intervening raises enormous practical dilemmas, without consensus even among animal welfare experts.` },
-  { id:'z6', type:'match', items:['z6a','z6b'], vals:["agree", "agree"], severity:'contradiction',
-    titlePt:`Aprova eliminar doenças por genética, mas rejeita qualquer alteração além do natural?`, titleEn:`Approves eliminating disease through genetics, but rejects any change beyond the natural?`,
-    bodyPt:`Eliminar uma doença hereditária grave através de edição genética já é, tecnicamente, uma alteração "além do natural" que a segunda frase rejeita por completo. Aprovar esse cenário específico e, ao mesmo tempo, rejeitar qualquer alteração desse tipo (mesmo segura) só por não ser "natural", contradiz a aprovação que você acabou de dar.`,
-    bodyEn:`Eliminating a serious hereditary disease through genetic editing is already, technically, a change "beyond the natural" that the second statement rejects outright. Approving that specific scenario while also rejecting any such change (even a safe one) just because it isn't "natural" contradicts the approval you just gave.` },
+  { id:'z6', type:'match', items:['z6a','z6b'], vals:["agree", "agree"], severity:'tension',
+    titlePt:`Tratar, sim; aprimorar, não: onde fica a linha?`, titleEn:`Treating, yes; enhancing, no: where is the line?`,
+    bodyPt:`Tratar é evitar ou curar uma doença. Aprimorar é dar a alguém capacidades além das que as pessoas costumam ter. Quem separa as duas coisas pode aceitar a edição genética contra doenças graves e rejeitar a ampliação de capacidades sem se contradizer. A tensão está no motivo: editar genes para eliminar uma doença também altera o que é "natural". Se o problema fosse apenas não ser natural, ele pesaria contra os dois casos. Se o motivo é outro, como a desigualdade de acesso ou a pressão para se aprimorar, vale dizer qual é. E a linha nem sempre é clara: uma vacina previne uma doença, mas também dá ao corpo uma defesa que ele não tinha.`,
+    bodyEn:`Treating means preventing or curing a disease. Enhancing means giving someone capabilities beyond those people usually have. Someone who separates the two can accept genetic editing against serious diseases and reject expanding human capabilities without contradicting themselves. The tension lies in the reason: editing genes to eliminate a disease also changes what is "natural". If the only problem were not being natural, it would count against both cases. If the reason is something else, such as unequal access or the pressure to enhance oneself, it is worth saying what it is. And the line is not always clear: a vaccine prevents a disease, but it also gives the body a defense it did not have.` },
   { id:'z7', type:'match', items:['z7a','z7b'], vals:["agree", "agree"], severity:'tension',
     titlePt:`Nasceu sem pedir, vai sofrer sem ter escolhido — e daí?`, titleEn:`Born without asking, will suffer without choosing — so what?`,
     bodyPt:`Reconhecer que toda vida nova envolve sofrimento inevitável sem consentimento prévio de quem nasce, mas não considerar isso moralmente relevante ao decidir ter filhos, é a tensão central do antinatalismo — uma posição filosófica minoritária, mas levada a sério academicamente (David Benatar é o nome mais associado a ela), que a maioria das pessoas rejeita na prática sem necessariamente ter uma resposta filosófica pronta para o argumento.`,
     bodyEn:`Recognizing that every new life involves inevitable suffering without the person's prior consent, but not considering that morally relevant when deciding to have children, is the central tension of antinatalism — a minority philosophical position, but one taken seriously academically (David Benatar is the name most associated with it), which most people reject in practice without necessarily having a ready philosophical answer to the argument.` },
   { id:'z8', type:'match', items:['z8a','z8b'], vals:["agree", "agree"], severity:'contradiction',
-    titlePt:`Ninguém deveria sofrer violência política, exceto quem eu discordo?`, titleEn:`No one should suffer political violence, except those I disagree with?`,
+    titlePt:`Ninguém deveria sofrer violência política, exceto aqueles de quem eu discordo?`, titleEn:`No one should suffer political violence, except those I disagree with?`,
     bodyPt:`Defender que ninguém deveria sofrer violência por opinião política, e ao mesmo tempo achar aceitável essa mesma violência quando a "ideia perigosa" é a de quem discorda de você, é aplicar o princípio só para o próprio lado.`,
     bodyEn:`Defending that no one should suffer violence for a political opinion, while also finding that same violence acceptable when the "dangerous idea" belongs to someone you disagree with, is applying the principle only to your own side.` },
   { id:'z10', type:'match', items:['z10a','z10b'], vals:["agree", "agree"], severity:'tension',
@@ -1271,7 +1297,9 @@ function decodeAnswers(b64){
   DISPLAY_ORDER.forEach((id, i) => {
     const code = (bits[i*2] << 1) | bits[i*2+1];
     const val = codeToAnswer(code);
-    if(val) result[id] = val;
+    // Results only exist once every statement is answered: a gap means a cut or altered link.
+    if(!val) throw new Error('incomplete link');
+    result[id] = val;
   });
   return result;
 }
@@ -1335,7 +1363,79 @@ window.copyShareLink = function(){
   }
 };
 
+// Keeps the page language, tab title and description in step with the chosen language.
+function applyPageLanguage(){
+  const ui = getUI();
+  document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+  document.title = ui.pageTitle;
+  const desc = document.querySelector('meta[name="description"]');
+  if(desc) desc.setAttribute('content', ui.pageDescription);
+}
+
+/* Answers survive a reload through sessionStorage: this device, this tab, nothing sent. */
+const STORAGE_KEY = 'checkup-filosofico-v1';
+
+function saveProgress(){
+  try {
+    if(Object.keys(answers).length === 0) sessionStorage.removeItem(STORAGE_KEY);
+    else sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, lang: currentLang, results: state === 'results' }));
+  } catch(e){} // storage blocked or full: the test still works, it just does not survive a reload
+}
+
+function hasSavedProgress(){
+  try { return sessionStorage.getItem(STORAGE_KEY) !== null; } catch(e){ return false; }
+}
+
+function loadProgress(){
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
+    const valid = {};
+    DISPLAY_ORDER.forEach(id => {
+      if(['agree','disagree','neutral'].includes(saved.answers[id])) valid[id] = saved.answers[id];
+    });
+    if(Object.keys(valid).length === 0) return false;
+    const firstOpen = DISPLAY_ORDER.findIndex(id => !valid[id]);
+    answers = valid;
+    editingId = null;
+    formIndex = firstOpen === -1 ? DISPLAY_ORDER.length - 1 : firstOpen;
+    state = (firstOpen === -1 && saved.results) ? 'results' : 'form';
+    if(saved.lang === 'pt' || saved.lang === 'en') currentLang = saved.lang;
+    return true;
+  } catch(e){ return false; }
+}
+
+window.eraseAnswers = function(){
+  if(!window.confirm(getUI().eraseConfirm)) return;
+  answers = {};
+  formIndex = 0;
+  editingId = null;
+  flaggedMissingId = null;
+  saveProgress();
+  state = 'intro';
+  init();
+  renderAndFocus();
+};
+
+// From a shared result: go back to one's own unfinished check-up, if there is one.
+window.leaveShared = function(){
+  location.hash = '';
+  if(!loadProgress()) state = 'intro';
+  init();
+  renderAndFocus();
+};
+
+function storageNoteHtml(ui){
+  if(!hasSavedProgress()) return '';
+  return `
+    <div class="storage-note">
+      <p id="storage-note-text">${esc(ui.storageNote)}</p>
+      <button type="button" class="lang-btn" id="erase-btn" aria-describedby="storage-note-text" onclick="eraseAnswers()">${esc(ui.eraseBtn)}</button>
+    </div>
+  `;
+}
+
 function init(){
+  applyPageLanguage();
   const app = document.getElementById('app');
   app.innerHTML = '';
 
@@ -1356,11 +1456,24 @@ function updateTopbar(){
 
 function render(){
   updateTopbar();
+  if(state === 'form' || state === 'results') saveProgress();
   const main = document.getElementById('main-content');
   if(state === 'intro') return renderIntro(main);
   if(state === 'shared') return renderShared(main);
   if(state === 'form') return renderForm(main);
   if(state === 'results') return renderResultsFor(main, answers, false);
+}
+
+// Every answer redraws the page, which would drop keyboard and screen reader
+// users back at the top. Move them to the open question, the finish button or
+// the heading of the new screen.
+function renderAndFocus(){
+  render();
+  const main = document.getElementById('main-content');
+  const target = main.querySelector('.qblock-active .qtext') || main.querySelector('.finish-cta-wrap button') || main.querySelector('h1');
+  if(!target) return;
+  if(target.tagName !== 'BUTTON') target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
 }
 
 function renderIntro(container){
@@ -1402,8 +1515,9 @@ function renderIntro(container){
 
 function switchLang(){
   currentLang = currentLang === 'en' ? 'pt' : 'en';
-  document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
   init();
+  const btn = document.querySelector('.lang-btn');
+  if(btn) btn.focus();
 }
 
 function startTest(){
@@ -1411,7 +1525,7 @@ function startTest(){
   editingId = null;
   answers = {};
   state = 'form';
-  render();
+  renderAndFocus();
 }
 
 function restartTest(){
@@ -1470,11 +1584,11 @@ function renderForm(container){
     } else {
       const label = answerLabel(ans, ui);
       html += `
-        <div class="qblock qblock-collapsed" id="qblock-${id}" onclick="editFormBlock('${id}')">
+        <button type="button" class="qblock qblock-collapsed" id="qblock-${id}" onclick="editFormBlock('${id}')">
           <span class="qblock-num">${i + 1}</span>
           <span class="qblock-collapsed-text">${esc(text)}</span>
           <span class="answer-badge ${ans}">${esc(label)}</span>
-        </div>
+        </button>
       `;
     }
   }
@@ -1490,6 +1604,7 @@ function renderForm(container){
       </div>
     `;
   }
+  html += storageNoteHtml(ui);
 
   container.innerHTML = html;
 
@@ -1510,7 +1625,7 @@ window.selectFormAnswer = function(id, val){
 
   if(editingId === id){
     editingId = null;
-    render();
+    renderAndFocus();
     return;
   }
 
@@ -1520,7 +1635,7 @@ window.selectFormAnswer = function(id, val){
   }
   // If this was the last block, we now just show the "Finalizar teste" button (see renderForm) —
   // the transition to results only happens when the person explicitly clicks it.
-  render();
+  renderAndFocus();
 };
 
 window.finishTest = function(){
@@ -1530,17 +1645,17 @@ window.finishTest = function(){
     flaggedMissingId = missingId;
     formIndex = DISPLAY_ORDER.indexOf(missingId);
     editingId = null;
-    render();
+    renderAndFocus();
     return;
   }
   state = 'results';
-  render();
+  renderAndFocus();
 };
 
 window.editFormBlock = function(id){
   editingId = id;
   flaggedMissingId = null;
-  render();
+  renderAndFocus();
 };
 
 function answerLabel(val, ui){
@@ -1616,8 +1731,8 @@ function renderResultsFor(container, ansObj, isShared){
     </div>
   `;
 
-  // The weighted score's practical ceiling with the current test (20 contradiction-type
-  // cross-checks + 30 tension-type, each worth 0.5) is 20 + 30*0.5 = 35. The tier bands
+  // The weighted score's practical ceiling with the current test (19 contradiction-type
+  // cross-checks + 31 tension-type, each worth 0.5) is 19 + 31*0.5 = 34.5. The tier bands
   // themselves go up to 50 to leave room if more cross-checks are added later.
   const weightedScore = computeWeightedScore(contradictions.length, tensions.length);
   const scoreCeiling = 35;
@@ -1664,7 +1779,7 @@ function renderResultsFor(container, ansObj, isShared){
   if(isShared){
     html += `
       <div style="text-align:center; margin-top:24px;">
-        <button class="cta" onclick="location.hash=''; state='intro'; init();">${esc(ui.ctaStart)}</button>
+        <button class="cta" onclick="leaveShared()">${esc(ui.ctaStart)}</button>
       </div>
     `;
   } else {
@@ -1674,8 +1789,9 @@ function renderResultsFor(container, ansObj, isShared){
         <p style="font-size:14px; margin:0; color:var(--muted);">${esc(ui.shareText)}</p>
         <div class="share-row">
           <input type="text" id="share-link-input" readonly value="${esc(buildShareUrl())}">
-          <button class="lang-btn" id="share-copy-btn" onclick="copyShareLink()">${esc(ui.copyLink)}</button>
+          <button class="lang-btn" id="share-copy-btn" aria-describedby="share-warning" onclick="copyShareLink()">${esc(ui.copyLink)}</button>
         </div>
+        <p class="share-warning" id="share-warning">${esc(ui.shareWarning)}</p>
       </div>
       <div style="text-align:center; margin-top:16px;">
         <a class="cta" style="display:inline-flex;" href="map.html" target="_blank" rel="noopener">${esc(ui.mapButton)}</a>
@@ -1683,6 +1799,7 @@ function renderResultsFor(container, ansObj, isShared){
       <div class="restart-btn-wrap">
         <button class="lang-btn" onclick="restartTest()">${esc(ui.restartBtn)}</button>
       </div>
+      ${storageNoteHtml(ui)}
     `;
   }
 
@@ -1690,7 +1807,7 @@ function renderResultsFor(container, ansObj, isShared){
     <div class="moral-test-box">
       <p class="kicker" style="text-align:center;">${esc(ui.moralTestKicker)}</p>
       <p>${esc(ui.moralTestLede)}</p>
-      <a class="cta" style="display:inline-flex;" href="https://ethicsteste.biblioverse.org" target="_blank" rel="noopener">${esc(ui.moralTestBtn)}</a>
+      <a class="cta" style="display:inline-flex;" href="https://ethicstest.biblioverse.org" target="_blank" rel="noopener">${esc(ui.moralTestBtn)}</a>
     </div>
   `;
 
@@ -1700,7 +1817,7 @@ function renderResultsFor(container, ansObj, isShared){
       <p style="margin:0 0 16px;">
         <a href="https://biblioverse.org" target="_blank" rel="noopener">biblioverse.org</a> &nbsp;|&nbsp;
         <a href="https://senciencia.org" target="_blank" rel="noopener">senciencia.org</a> &nbsp;|&nbsp;
-        <a href="https://vegpedia.org" target="_blank" rel="noopener">vegpedia.org</a>
+        <a href="https://vegpedia.com" target="_blank" rel="noopener">vegpedia.com</a>
       </p>
       <p style="margin:0; font-size:13px; color:var(--ink-dim);">${ui.idealizedBy}</p>
     </div>
@@ -1715,7 +1832,7 @@ function renderShared(container){
   const ui = getUI();
   try {
     const raw = location.hash.slice(1);
-    const m = raw.match(/^v1:(pt|en):(.+)$/);
+    const m = raw.match(/^v1:(pt|en):([\w-]{34})$/); // 100 answers x 2 bits = 34 characters
     if(!m) throw new Error('bad hash');
     const sharedAnswers = decodeAnswers(m[2]);
     renderResultsFor(container, sharedAnswers, true);
@@ -1723,13 +1840,16 @@ function renderShared(container){
     container.innerHTML = `
       <div class="card-container" style="padding:40px 32px; text-align:center;">
         <p class="lede">${esc(ui.sharedError)}</p>
-        <button class="cta" style="margin-top:16px;" onclick="location.hash=''; state='intro'; init();">${esc(ui.ctaStart)}</button>
+        <button class="cta" style="margin-top:16px;" onclick="leaveShared()">${esc(ui.ctaStart)}</button>
       </div>
     `;
   }
 }
 
-window.addEventListener('DOMContentLoaded', init);
+window.addEventListener('DOMContentLoaded', () => {
+  if(state === 'intro') loadProgress();
+  init();
+});
 </script>
 </body>
 </html>
