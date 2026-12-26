@@ -193,7 +193,7 @@
     justify-content: center;
     text-decoration: none;
   }
-  button.cta:hover, a.cta:hover { filter: brightness(1.1); box-shadow: 0 3px 8px rgba(42,82,190,0.25); }
+  button.cta:hover, a.cta:hover { filter: brightness(0.92); box-shadow: 0 3px 8px rgba(42,82,190,0.25); }
   button.cta:active, a.cta:active { transform: translateY(1px); }
 
   .lang-card {
@@ -233,8 +233,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     border: 1.5px solid var(--ethical-blue);
     background: var(--panel);
@@ -588,17 +588,44 @@
   .tooltip-box p { margin: 0 0 8px; }
   .tooltip-box p:last-child { margin-bottom: 0; }
   .tooltip-box b { color: #fff; text-decoration: underline; }
-  .tooltip-wrap:hover .tooltip-box,
   .tooltip-wrap.open .tooltip-box { display: block; }
+  @media (hover: hover) and (pointer: fine) {
+    .tooltip-wrap:hover:not(.dismissed) .tooltip-box { display: block; }
+  }
+  /* narrow screens: line the box up with the question, so it never leaves the page */
+  @media (max-width: 900px) {
+    .qtext-inline { position: relative; }
+    .tooltip-wrap { position: static; }
+    .tooltip-box { left: 0; top: 100%; transform: none; max-width: 100%; }
+  }
 
   .qblock-flagged { border-color: var(--ethical-red); box-shadow: 0 0 0 1px var(--ethical-red); }
   .qblock-warning { color: var(--ethical-red); font-size: 13px; font-weight: 600; margin: 0 0 10px; }
   .finish-cta-wrap { text-align: center; margin-top: 20px; padding-top: 4px; }
+  html { scroll-padding-top: 80px; }
+  :focus-visible { outline: 3px solid var(--ethical-blue); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+  }
 </style>
 </head>
 <body>
 <div class="ethical-bar"></div>
-<div id="app"></div>
+<div id="app">
+  <!-- Replaced by the test as soon as the script runs. Kept for search engines and for browsers without JavaScript. -->
+  <main class="card-container">
+    <h1>Você pensa corretamente?</h1>
+    <p class="lede">A maioria das pessoas tem crenças e hábitos que, colocados lado a lado, não se sustentam muito bem juntos. Este teste não julga se as suas posições estão "certas": ele cruza as suas próprias respostas em busca de contradições e tensões lógicas entre elas.</p>
+    <p class="lede"><a href="map.html#pt">Ver o mapa completo do teste</a></p>
+    <div lang="en">
+      <h2>Do you think correctly?</h2>
+      <p class="lede">Most people hold beliefs and habits that, placed side by side, do not sit together very comfortably. This test does not judge whether your positions are "right": it cross-checks your own answers looking for contradictions and logical tensions between them.</p>
+      <p class="lede"><a href="map.html#en">See the full test map</a></p>
+    </div>
+    <noscript><p class="lede">Para fazer o teste, ative o JavaScript no navegador. <span lang="en">To take the test, turn on JavaScript in your browser.</span></p></noscript>
+  </main>
+</div>
 
 <script>
 function detectLang(){
@@ -674,7 +701,7 @@ const UI_PT = {
   tier3:'Suas crenças e ações se contradizem em vários pontos importantes.',
   tier4:'Um número alto de inconsistências — vale um raio-x completo nas suas próprias posições.',
   tier5:'Inconsistências espalhadas por boa parte da sua visão de mundo.',
-  tier6:'Praticamente toda posição sua entra em conflito com outra — dificilmente dá pra pensar de forma menos coerente do que isso.',
+  tier6:'Quase todas as suas posições entram em conflito com alguma outra. Vale reler os pares abaixo com calma e ver quais você manteria.',
   doubtsTier1:'É normal ter algumas dúvidas — ninguém precisa ter uma opinião fechada sobre tudo.',
   doubtsTier2:'Você deixou muitas afirmações em aberto — vale voltar nelas com calma, quando puder.',
   doubtsTier3:'Você deixou uma parte muito grande do teste sem uma posição clara. Pode valer a pena refletir mais sobre suas próprias ações e escolhas no mundo — e talvez estudar um pouco de filosofia (ou outras áreas do conhecimento) para pensar com mais ferramentas sobre si mesmo e sobre a vida.',
@@ -747,7 +774,7 @@ const UI_EN = {
   tier3:'Your beliefs and actions contradict each other on several important points.',
   tier4:'A high number of inconsistencies — worth a full check-up on your own positions.',
   tier5:'Inconsistencies spread across a good part of your worldview.',
-  tier6:'Practically every position of yours conflicts with another — it would be hard to think less coherently than this.',
+  tier6:'Almost all of your positions conflict with some other one. It is worth rereading the pairs below calmly and seeing which ones you would keep.',
   doubtsTier1:'It\'s normal to have some doubts — nobody needs a settled opinion on everything.',
   doubtsTier2:'You left quite a few statements open — worth coming back to them calmly when you can.',
   doubtsTier3:'You left a very large part of the test without a clear position. It might be worth reflecting more on your own actions and choices in the world — and maybe studying a bit of philosophy (or other fields) to think with more tools about yourself and about life.',
@@ -787,8 +814,8 @@ const STATEMENTS = {
          en:`For short trips I could reasonably make on foot, by bike, or by public transport, I prefer to use a car.` },
   q4: { pt:`Tirar a vida de outra pessoa é sempre errado, sem exceção.`,
          en:`Taking another person's life is always wrong, without exception.` },
-  q6: { pt:`A eutanásia voluntária deveria continuar sendo crime.`,
-         en:`Voluntary euthanasia should remain a crime.` },
+  q6: { pt:`A eutanásia voluntária deveria ser crime.`,
+         en:`Voluntary euthanasia should be a crime.` },
   q7: { pt:`A homossexualidade é errada por ser contrária à natureza.`,
          en:`Homosexuality is wrong because it goes against nature.` },
   q8: { pt:`Um relacionamento amoroso entre adultos que consentem livremente, sem relação de poder e sem prejudicar ninguém, não deveria ser condenado moralmente só por parecer inadequado ou repugnante.`,
@@ -813,8 +840,8 @@ const STATEMENTS = {
          en:`After the body dies, the person continues existing in some non-physical form.` },
   q16: { pt:`O governo não deveria permitir a venda de tratamentos de saúde que não foram testados quanto à eficácia e à segurança.`,
          en:`The government should not allow the sale of health treatments that haven't been tested for efficacy and safety.` },
-  q18: { pt:`Sou contra relação amorosa e/ou sexual entre irmãos e primos de primeiro grau, mesmo numa hipótese sem risco de gravidez.`,
-         en:`I am against romantic and/or sexual relationships between siblings or first cousins, even in a hypothetical scenario with no risk of pregnancy.` },
+  q18: { pt:`Sou contra relação amorosa e/ou sexual entre irmãos ou primos de primeiro grau, mesmo entre adultos que consentem livremente e sem risco de gravidez.`,
+         en:`I am against romantic and/or sexual relationships between siblings or first cousins, even between freely consenting adults and with no risk of pregnancy.` },
   q19: { pt:`Saneamento básico e medicina são, de modo geral, coisas boas para uma sociedade.`,
          en:`Basic sanitation and medicine are, generally speaking, good things for a society.` },
   q20: { pt:`Em certas situações, faz sentido favorecer alguém como forma de compensação por danos sofridos no passado.`,
@@ -1069,8 +1096,8 @@ const RULES = [
     bodyEn:`Thinking that severe brain damage can wipe out someone's entire consciousness suggests the mind depends on the brain to exist. Thinking that, even so, the person keeps existing after the body (including the brain) dies suggests the opposite: that the mind doesn't depend on the brain. The two beliefs aren't technically contradictory (you can imagine the dependency only holding during life), but together they reveal a worldview split between two incompatible explanations of where consciousness comes from.` },
   { id:'incesto', type:'match', items:['q8','q18'], vals:["agree", "agree"], severity:'tension',
     titlePt:`Repugnância não é motivo suficiente, exceto aqui?`, titleEn:`Disgust isn't reason enough, except here?`,
-    bodyPt:`Concordar com o princípio geral (uma relação consentida e sem dano não deveria ser condenada moralmente só por parecer repugnante) e, mesmo assim, rejeitar um caso específico que, pela própria descrição, cumpre exatamente esses critérios (consentimento, sem relação de poder, sem dano, sem risco de gravidez), sugere que o julgamento pode estar vindo antes da razão usada para justificá-lo — o que a psicologia moral chama de raciocínio motivado pelo nojo. Isso não decide se a intuição está certa ou errada; só nota a distância entre o critério que você aceitou e a exceção que você abriu.`,
-    bodyEn:`Agreeing with the general principle (a consensual, harmless relationship shouldn't be morally condemned just for seeming repugnant) while still rejecting a specific case that, by its own description, meets exactly those criteria (consent, no power imbalance, no harm, no risk of pregnancy) suggests the judgment may be arriving before the reason used to justify it — what moral psychology calls disgust-driven reasoning. This doesn't settle whether the intuition is right or wrong; it just notes the gap between the criterion you accepted and the exception you carved out.` },
+    bodyPt:`Concordar com o princípio geral (uma relação consentida e sem dano não deveria ser condenada moralmente só por parecer repugnante) e, mesmo assim, rejeitar um caso específico descrito com consentimento livre entre adultos e sem risco de gravidez, sem dizer que dano haveria ali, sugere que o julgamento pode estar vindo antes da razão usada para justificá-lo — o que a psicologia moral chama de raciocínio motivado pelo nojo. Uma saída possível é apontar esse dano, como a dependência ou a pressão dentro da família. Isso não decide se a intuição está certa ou errada; só nota a distância entre o critério que você aceitou e a exceção que você abriu.`,
+    bodyEn:`Agreeing with the general principle (a consensual, harmless relationship shouldn't be morally condemned just for seeming repugnant) while still rejecting a specific case described as freely consensual between adults and with no risk of pregnancy, without saying what harm there would be, suggests the judgment may be arriving before the reason used to justify it — what moral psychology calls disgust-driven reasoning. One possible way out is to name that harm, such as dependence or pressure within the family. This doesn't settle whether the intuition is right or wrong; it just notes the gap between the criterion you accepted and the exception you carved out.` },
   { id:'t14', type:'match', items:['q14','q25'], vals:["agree", "agree"], severity:'tension',
     titlePt:`Arte é só gosto, mas Michelangelo é inquestionável?`, titleEn:`Art is just taste, yet Michelangelo is beyond question?`,
     bodyPt:`Se julgamentos sobre arte são puramente questão de gosto pessoal, então a opinião de alguém que ache as obras de Michelangelo medíocres deveria ser tão válida quanto a sua. A maioria das pessoas resiste a aceitar isso na prática. Tratamos isso como tensão, não contradição fechada, porque "estar entre as maiores" pode refletir apenas um consenso quase universal de gosto humano, não necessariamente um padrão objetivo — mas vale reparar se, no fundo, você trata certos julgamentos de arte como mais do que gosto.`,
@@ -1137,8 +1164,8 @@ const RULES = [
     bodyEn:`Thinking that birthplace shouldn't by itself determine someone's opportunities, but rejecting that people born elsewhere seek those opportunities in your own country, is a tension between the abstract principle and its concrete application — another real, unresolved debate among political philosophers (open borders vs. national sovereignty).` },
   { id:'z12', type:'match', items:['z12a','z12b'], vals:["agree", "agree"], severity:'tension',
     titlePt:`Vidas valem o mesmo, mas devemos priorizar a nossa?`, titleEn:`Lives are worth the same, but we should prioritize our own?`,
-    bodyPt:`Dizer que uma vida no outro lado do mundo vale moralmente o mesmo que uma perto de você (A), e ao mesmo tempo afirmar que devemos nos importar muito mais com o que acontece perto, mesmo quando gente de fora está em situação pior (B), é uma contradição direta entre as duas normas: uma diz "valem o mesmo", a outra diz "não trate como se valessem o mesmo". Isso não significa que proximidade não possa ter nenhum peso — só que, do jeito como as duas frases estão escritas, elas não podem ser ambas verdadeiras ao mesmo tempo.`,
-    bodyEn:`Saying a life on the other side of the world is morally worth the same as one near you (A), while also claiming we should care much more about what happens nearby, even when people elsewhere are worse off (B), is a direct contradiction between the two norms: one says "they're worth the same", the other says "don't treat them as worth the same". That doesn't mean proximity can carry no weight at all — just that, as worded, the two statements can't both be true at once.` },
+    bodyPt:`Dizer que uma vida no outro lado do mundo vale moralmente o mesmo que uma perto de você (A), e ao mesmo tempo afirmar que devemos nos importar muito mais com o que acontece perto, mesmo quando gente de fora está em situação pior (B), cria uma tensão: se valem o mesmo, por que o lugar pesa mais do que a gravidade da situação? Uma saída possível é dizer que valor igual não obriga a deveres iguais, porque a proximidade cria responsabilidades próprias. Nesse caso, falta explicar por que elas pesam mais mesmo quando quem está longe sofre mais.`,
+    bodyEn:`Saying a life on the other side of the world is morally worth the same as one near you (A), while also claiming we should care much more about what happens nearby, even when people elsewhere are worse off (B), creates a tension: if they are worth the same, why does place weigh more than how serious the situation is? One possible way out is to say that equal worth does not require equal duties, because closeness creates responsibilities of its own. In that case, it remains to be explained why they weigh more even when those far away are suffering more.` },
   { id:'z13', type:'match', items:['z13a','z13b'], vals:["agree", "agree"], severity:'contradiction',
     titlePt:`As regras valem sempre, exceto quando o resultado não agrada?`, titleEn:`The rules always apply, except when the outcome doesn't suit you?`,
     bodyPt:`Defender que mudanças de governo deveriam sempre respeitar as regras constitucionais, mas abrir uma exceção para ruptura institucional quando o resultado das próprias regras não agrada, esvazia o princípio da primeira frase — que só vale enquanto o resultado agrada.`,
@@ -1157,8 +1184,8 @@ const RULES = [
     bodyEn:`Universal, top-quality healthcare, education, and social security cost money, and the usual way to fund them is through taxes on people's earnings. Saying that no one should ever have their earnings taken by the State, in absolute terms, while also wanting the State to provide exactly those top-quality services to everyone, leaves unanswered how that would be paid for.` },
   { id:'z19', type:'match', items:['z19a','z19b'], vals:["agree", "agree"], severity:'tension',
     titlePt:`Mérito transparente, exceto pro seu primo?`, titleEn:`Transparent merit, except for your cousin?`,
-    bodyPt:`Defender que cargos deveriam ir para quem é mais qualificado via processo transparente, mas indicar (ou aceitar indicar) um conhecido menos qualificado, e ainda justificar isso com "ele pode aprender depois", contradiz diretamente o processo transparente e baseado em mérito que você acabou de defender.`,
-    bodyEn:`Defending that positions should go to whoever is most qualified through a transparent process, but recommending (or accepting to recommend) a less qualified acquaintance, and even justifying it with "they can learn later", directly contradicts the transparent, merit-based process you just defended.` },
+    bodyPt:`Defender que cargos deveriam ir para quem é mais qualificado via processo transparente, mas indicar (ou aceitar indicar) um conhecido menos qualificado, e ainda justificar isso com "ele pode aprender depois", é difícil de conciliar com o processo transparente e baseado em mérito que você acabou de defender.`,
+    bodyEn:`Defending that positions should go to whoever is most qualified through a transparent process, but recommending (or accepting to recommend) a less qualified acquaintance, and even justifying it with "they can learn later", is hard to reconcile with the transparent, merit-based process you just defended.` },
   { id:'z20', type:'match', items:['z20a','z20b'], vals:["agree", "agree"], severity:'contradiction',
     titlePt:`Ninguém deveria julgar, exceto eu?`, titleEn:`No one should judge, except me?`,
     bodyPt:`Dizer que a vida sexual consentida de adultos não deveria ser julgada, e ao mesmo tempo julgar moralmente escolhas sexuais consentidas só por serem diferentes das suas, é uma contradição direta.`,
@@ -1181,8 +1208,8 @@ const RULES = [
     bodyEn:`Saying that what matters is love, care, and stability, not family composition, while specifically rejecting a family composition capable of offering exactly that, contradicts the very criterion you stated as what really matters.` },
   { id:'z26', type:'match', items:['z26a','z26b'], vals:["agree", "agree"], severity:'tension',
     titlePt:`Um dos piores danos possíveis, mas você faria mesmo assim?`, titleEn:`One of the worst possible harms, but you'd still do it?`,
-    bodyPt:`Achar que a traição escondida é um dos piores danos possíveis numa relação, mas ao mesmo tempo justificar cometê-la com base em não ser descoberta, contradiz o peso moral que você mesmo atribuiu ao ato.`,
-    bodyEn:`Thinking that secret betrayal is one of the worst possible harms in a relationship, while also justifying committing it on the basis of not getting caught, contradicts the moral weight you yourself assigned to the act.` },
+    bodyPt:`Achar que a traição escondida é um dos piores danos possíveis numa relação, mas ao mesmo tempo justificar cometê-la com base em não ser descoberta, não combina com o peso moral que você mesmo atribuiu ao ato.`,
+    bodyEn:`Thinking that secret betrayal is one of the worst possible harms in a relationship, while also justifying committing it on the basis of not getting caught, does not fit the moral weight you yourself assigned to the act.` },
   { id:'z27', type:'match', items:['z27a','z27b'], vals:["agree", "agree"], severity:'contradiction',
     titlePt:`Nenhum dialeto é mais especial, exceto o do interior?`, titleEn:`No dialect is more special, except the one from the countryside?`,
     bodyPt:`Linguisticamente, nenhuma variedade de uma língua é superior a outra: todas seguem regras internas complexas e são plenamente capazes de expressar qualquer ideia. Aceitar essa ideia em geral ("nenhum dialeto é mais especial") e, ao mesmo tempo, tratar um dialeto específico como "errado", contradiz diretamente o que você acabou de afirmar.`,
@@ -1209,8 +1236,8 @@ const RULES = [
     bodyEn:`Condemning the gambling system as "completely wrong", for mathematically exploiting bettors, while also unreservedly defending that anyone who wants to should be able to join that same system, is a tension between condemning the mechanism and unconditionally endorsing participation in it.` },
   { id:'z37', type:'match', items:['z37a','z37b'], vals:["agree", "agree"], severity:'tension',
     titlePt:`Bondade genuína, sustentada pelo medo do castigo?`, titleEn:`Genuine goodness, propped up by fear of punishment?`,
-    bodyPt:`Pelo seu próprio critério em A, um ato feito por medo de punição ou esperança de recompensa não seria genuinamente bom. Mas se você acha que a principal força que sustenta o comportamento ético das pessoas é justamente o medo do castigo ou a esperança de recompensa divina, isso sugere que, pelo seu próprio padrão, a maior parte do comportamento "ético" não seria genuinamente boa — essa tensão está no coração de um debate filosófico antigo sobre religião e moralidade (o dilema de Eutífron, entre outros).`,
-    bodyEn:`By your own criterion in A, an act done out of fear of punishment or hope of reward wouldn't be genuinely good. But if you think the main force sustaining people's ethical behavior is precisely fear of punishment or hope of divine reward, that suggests that, by your own standard, most "ethical" behavior wouldn't be genuinely good — this tension sits at the heart of an old philosophical debate about religion and morality (the Euthyphro dilemma, among others).` },
+    bodyPt:`Pelo seu próprio critério em A, um ato feito por medo de punição ou esperança de recompensa não seria genuinamente bom. Mas se você acha que a principal força que sustenta o comportamento ético das pessoas é justamente o medo do castigo ou a esperança de recompensa divina, isso sugere que, pelo seu próprio padrão, a maior parte do comportamento "ético" não seria genuinamente boa — essa tensão está no coração de um debate filosófico antigo sobre religião e moralidade.`,
+    bodyEn:`By your own criterion in A, an act done out of fear of punishment or hope of reward wouldn't be genuinely good. But if you think the main force sustaining people's ethical behavior is precisely fear of punishment or hope of divine reward, that suggests that, by your own standard, most "ethical" behavior wouldn't be genuinely good — this tension sits at the heart of an old philosophical debate about religion and morality.` },
   { id:'z38', type:'match', items:['z38a','z38b'], vals:["agree", "agree"], severity:'contradiction',
     titlePt:`Devido processo, exceto quando "eles merecem"?`, titleEn:`Due process, except when "they deserve it"?`,
     bodyPt:`Defender o direito à defesa e à possibilidade de erro antes de qualquer condenação, mas comemorar linchamentos públicos (nas redes ou nas ruas) antes de qualquer apuração completa dos fatos, contradiz diretamente o devido processo que você acabou de defender.`,
@@ -1338,7 +1365,11 @@ window.copyShareLink = function(){
 
   function showCopied(){
     btn.textContent = ui.linkCopied;
-    setTimeout(() => { btn.textContent = originalText; }, 1800);
+    document.getElementById('copy-status').textContent = ui.linkCopied;
+    setTimeout(() => {
+      btn.textContent = originalText;
+      document.getElementById('copy-status').textContent = '';
+    }, 1800);
   }
 
   function fallbackCopy(){
@@ -1485,7 +1516,7 @@ function renderIntro(container){
     </div>
     <div class="card-container">
       <div style="text-align:center;">
-        <svg class="rings" viewBox="0 0 100 100">
+        <svg class="rings" aria-hidden="true" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="15"></circle>
           <circle cx="50" cy="50" r="28"></circle>
           <circle cx="50" cy="50" r="41"></circle>
@@ -1542,12 +1573,13 @@ function renderForm(container){
   const progressPct = (answeredCount / total) * 100;
 
   let html = `
+    <h1 class="sr-only">${esc(ui.titleIntro)}</h1>
     <div class="test-progress">
       <div class="test-progress-row">
         <span>${esc(ui.progressLabel)}: ${answeredCount} / ${total}</span>
         <button class="lang-btn lang-btn-inline" onclick="switchLang()">${esc(ui.langSwitchText)}</button>
       </div>
-      <div class="test-progress-track">
+      <div class="test-progress-track" role="progressbar" aria-label="${esc(ui.progressLabel)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${answeredCount}">
         <div class="test-progress-fill" style="width: ${progressPct}%"></div>
       </div>
     </div>
@@ -1571,13 +1603,13 @@ function renderForm(container){
           ${isFlagged ? `<p class="qblock-warning">${esc(ui.missingWarning)}</p>` : ''}
           <h2 class="qtext qtext-inline">${esc(text)}${help ? `
             <span class="tooltip-wrap">
-              <button class="help-btn" onclick="event.stopPropagation(); this.parentNode.classList.toggle('open')" aria-label="${esc(ui.helpLabel)}">?</button>
-              <span class="tooltip-box">${help}</span>
+              <button class="help-btn" aria-expanded="false" aria-controls="tooltip-${id}" onclick="event.stopPropagation(); this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))" aria-label="${esc(ui.helpLabel)}">?</button>
+              <span class="tooltip-box" id="tooltip-${id}">${help}</span>
             </span>` : ''}</h2>
           <div class="answer-row">
-            <button class="opt-btn-h ${ans==='agree' ? 'selected' : ''}" onclick="selectFormAnswer('${id}','agree')">${esc(ui.agreeLabel)}</button>
-            <button class="opt-btn-h ${ans==='disagree' ? 'selected' : ''}" onclick="selectFormAnswer('${id}','disagree')">${esc(ui.disagreeLabel)}</button>
-            <button class="opt-btn-h ${ans==='neutral' ? 'selected' : ''}" onclick="selectFormAnswer('${id}','neutral')">${esc(ui.neutralLabel)}</button>
+            <button class="opt-btn-h ${ans==='agree' ? 'selected' : ''}" aria-pressed="${ans==='agree'}" onclick="selectFormAnswer('${id}','agree')">${esc(ui.agreeLabel)}</button>
+            <button class="opt-btn-h ${ans==='disagree' ? 'selected' : ''}" aria-pressed="${ans==='disagree'}" onclick="selectFormAnswer('${id}','disagree')">${esc(ui.disagreeLabel)}</button>
+            <button class="opt-btn-h ${ans==='neutral' ? 'selected' : ''}" aria-pressed="${ans==='neutral'}" onclick="selectFormAnswer('${id}','neutral')">${esc(ui.neutralLabel)}</button>
           </div>
         </div>
       `;
@@ -1609,12 +1641,13 @@ function renderForm(container){
   container.innerHTML = html;
 
   if(!editingId){
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     const active = container.querySelector('.qblock-active');
     if(active && typeof active.scrollIntoView === 'function'){
-      active.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      active.scrollIntoView({ behavior, block: 'center' });
     } else if(isDone){
       const finishBtn = container.querySelector('.finish-cta-wrap');
-      if(finishBtn && typeof finishBtn.scrollIntoView === 'function') finishBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if(finishBtn && typeof finishBtn.scrollIntoView === 'function') finishBtn.scrollIntoView({ behavior, block: 'center' });
     }
   }
 }
@@ -1701,7 +1734,7 @@ function contradictionTierText(score, doubtsCount, ui){
   if(score <= 10) return ui.tier2;
   if(score <= 20) return ui.tier3;
   if(score <= 30) return ui.tier4;
-  if(score <= 40) return ui.tier5;
+  if(score <= 32) return ui.tier5; // the highest possible score is 34.5 (every cross-check triggered)
   return ui.tier6;
 }
 
@@ -1731,18 +1764,19 @@ function renderResultsFor(container, ansObj, isShared){
     </div>
   `;
 
-  // The weighted score's practical ceiling with the current test (19 contradiction-type
-  // cross-checks + 31 tension-type, each worth 0.5) is 19 + 31*0.5 = 34.5. The tier bands
-  // themselves go up to 50 to leave room if more cross-checks are added later.
+  // The end of the scale is the score of someone who triggers every cross-check. It is
+  // counted from RULES, so it stays right when a rule is added or changes severity.
   const weightedScore = computeWeightedScore(contradictions.length, tensions.length);
-  const scoreCeiling = 35;
+  const allContradictions = RULES.filter(r => r.severity === 'contradiction').length;
+  const scoreCeiling = computeWeightedScore(allContradictions, RULES.length - allContradictions);
+  const fmt = n => n.toLocaleString(currentLang === 'pt' ? 'pt-BR' : 'en');
   const thermoPct = Math.max(0, Math.min(100, (weightedScore / scoreCeiling) * 100));
   html += `
     <div class="thermo-wrap">
       <p class="thermo-caption">${esc(ui.thermoLabel)}</p>
-      <div class="thermo-track"><div class="thermo-marker" style="left:${thermoPct}%;"></div></div>
+      <div class="thermo-track" role="img" aria-label="${esc(ui.thermoLabel)}: ${fmt(weightedScore)} / ${fmt(scoreCeiling)}"><div class="thermo-marker" style="left:${thermoPct}%;"></div></div>
       <p class="thermo-label">${esc(contradictionTierText(weightedScore, doubtIds.length, ui))}</p>
-      <p class="thermo-tension-note">${esc(doubtsTierText(doubtIds.length, ui))}</p>
+      ${doubtIds.length ? `<p class="thermo-tension-note">${esc(doubtsTierText(doubtIds.length, ui))}</p>` : ''}
     </div>
   `;
 
@@ -1755,23 +1789,23 @@ function renderResultsFor(container, ansObj, isShared){
     `;
   } else {
     if(contradictions.length){
-      html += `<p class="section-heading">${esc(ui.contradictionsHeading)}</p>`;
+      html += `<h2 class="section-heading">${esc(ui.contradictionsHeading)}</h2>`;
       contradictions.forEach(r => { html += renderRuleCard(r, ansObj, ui); });
     }
     if(tensions.length){
-      html += `<p class="section-heading">${esc(ui.tensionsHeading)}</p>`;
+      html += `<h2 class="section-heading">${esc(ui.tensionsHeading)}</h2>`;
       tensions.forEach(r => { html += renderRuleCard(r, ansObj, ui); });
     }
   }
 
   if(doubtIds.length){
-    html += `<p class="section-heading">${esc(ui.doubtsHeading)}</p>`;
+    html += `<h2 class="section-heading">${esc(ui.doubtsHeading)}</h2>`;
     html += `<div class="doubts-grid">${doubtIds.map((id, idx) => {
       const st = STATEMENTS[id];
       const txt = currentLang === 'en' ? st.en : st.pt;
       return `<span class="doubt-chip"><span class="doubt-chip-num">${idx + 1}</span><span class="doubt-chip-text">${esc(txt)}</span></span>`;
     }).join('')}</div>`;
-    html += `<p class="lede" style="font-size:13px;">${esc(doubtIds.length >= 15 ? ui.doubtsNoteHigh : ui.doubtsNote)}</p>`;
+    html += `<p class="lede" style="font-size:13px;">${esc(doubtIds.length > 15 ? ui.doubtsNoteHigh : ui.doubtsNote)}</p>`;
   }
 
   html += `<p class="lede" style="margin-top:28px; font-size:13.5px;">${esc(ui.closingNote)}</p>`;
@@ -1785,16 +1819,17 @@ function renderResultsFor(container, ansObj, isShared){
   } else {
     html += `
       <div class="share-box">
-        <h3 style="font-size:16px; margin:0 0 8px;">${esc(ui.shareTitle)}</h3>
+        <h2 style="font-size:16px; margin:0 0 8px;">${esc(ui.shareTitle)}</h2>
         <p style="font-size:14px; margin:0; color:var(--muted);">${esc(ui.shareText)}</p>
         <div class="share-row">
-          <input type="text" id="share-link-input" readonly value="${esc(buildShareUrl())}">
+          <input type="text" id="share-link-input" aria-label="${esc(ui.shareTitle)}" readonly value="${esc(buildShareUrl())}">
           <button class="lang-btn" id="share-copy-btn" aria-describedby="share-warning" onclick="copyShareLink()">${esc(ui.copyLink)}</button>
         </div>
+        <p class="sr-only" role="status" id="copy-status"></p>
         <p class="share-warning" id="share-warning">${esc(ui.shareWarning)}</p>
       </div>
       <div style="text-align:center; margin-top:16px;">
-        <a class="cta" style="display:inline-flex;" href="map.html" target="_blank" rel="noopener">${esc(ui.mapButton)}</a>
+        <a class="cta" style="display:inline-flex;" href="map.html#${currentLang}" target="_blank" rel="noopener">${esc(ui.mapButton)}</a>
       </div>
       <div class="restart-btn-wrap">
         <button class="lang-btn" onclick="restartTest()">${esc(ui.restartBtn)}</button>
@@ -1845,6 +1880,22 @@ function renderShared(container){
     `;
   }
 }
+
+// Escape closes an open explanation.
+window.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  document.querySelectorAll('.tooltip-wrap.open').forEach(w => {
+    w.classList.remove('open');
+    w.querySelector('.help-btn').setAttribute('aria-expanded', 'false');
+  });
+  document.querySelectorAll('.tooltip-wrap:hover').forEach(w => {
+    w.classList.add('dismissed');
+    w.addEventListener('mouseleave', () => w.classList.remove('dismissed'), { once: true });
+  });
+});
+
+// Pasting a result link in a tab that is already open only changes the part after "#".
+window.addEventListener('hashchange', () => { if(location.hash.length > 1) location.reload(); });
 
 window.addEventListener('DOMContentLoaded', () => {
   if(state === 'intro') loadProgress();
